@@ -115,39 +115,95 @@ function Judging() {
     <div>
       <Title tag="How you're scored" white="Judging" gold={`${total}%.`} />
 
-      {/* the whole 100% split into one bar: each slice is a criterion */}
-      <div className="mt-10 flex h-3 gap-0.5" role="presentation">
-        {CRITERIA.map((c, i) => (
-          <motion.span
-            key={c.label}
-            className="h-full origin-left transition-opacity duration-200"
-            style={{
-              width: `${(c.weight / total) * 100}%`,
-              backgroundColor: SHADES[i % SHADES.length],
-              opacity: active === null || active === i ? 1 : 0.25,
-            }}
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, amount: 1 }}
-            transition={{ duration: 0.6, delay: i * 0.08, ease: EASE }}
-          />
-        ))}
-      </div>
-      <div
-        className={`mt-2 flex justify-between text-[0.6rem] text-[#A3A3A3] ${MONO}`}
-        aria-hidden
-      >
-        <span>0</span>
-        <span>{total} points</span>
+      {/* score meter: the whole 100% as one bar, each slice a criterion.
+          Hover a slice or a row → the slice rises and the readout names it. */}
+      <div className="mt-10" onMouseLeave={() => setActive(null)}>
+        <div
+          className={`mb-3 flex h-5 items-baseline justify-between gap-4 text-[0.65rem] ${MONO}`}
+          aria-hidden
+        >
+          <span className="truncate text-[#FFFFFF]">
+            {active === null ? (
+              <span className="text-[#A3A3A3]">
+                {CRITERIA.length} criteria · hover to explore
+              </span>
+            ) : (
+              <>
+                <span className="text-[#D9A43B]">{pad(active + 1)}</span>{" "}
+                {CRITERIA[active].label}
+              </>
+            )}
+          </span>
+          <span className="shrink-0 text-[#FFC72C]">
+            {active === null
+              ? `${total} / ${total}`
+              : `${CRITERIA[active].weight} / ${total}`}{" "}
+            pts
+          </span>
+        </div>
+
+        <div className="flex h-14 items-end gap-1" role="presentation">
+          {CRITERIA.map((c, i) => {
+            const on = active === i;
+            return (
+              <motion.span
+                key={c.label}
+                onMouseEnter={() => setActive(i)}
+                className={`relative flex origin-bottom items-start justify-start overflow-hidden px-2 pt-1.5 transition-[height,opacity] duration-300 ease-out ${
+                  on ? "h-14" : "h-9"
+                }`}
+                style={{
+                  width: `${(c.weight / total) * 100}%`,
+                  backgroundColor: SHADES[i % SHADES.length],
+                  opacity: active === null || on ? 1 : 0.35,
+                }}
+                initial={{ scaleY: 0 }}
+                whileInView={{ scaleY: 1 }}
+                viewport={{ once: true, amount: 1 }}
+                transition={{ duration: 0.5, delay: i * 0.09, ease: EASE }}
+              >
+                <span
+                  className={`text-[0.6rem] font-bold text-[#000000] ${MONO}`}
+                >
+                  {c.weight}
+                </span>
+              </motion.span>
+            );
+          })}
+        </div>
+
+        {/* ruler: a tick every 10 points */}
+        <div className="relative mt-2 h-4" aria-hidden>
+          {Array.from({ length: 11 }, (_, t) => (
+            <span
+              key={t}
+              className="absolute top-0 flex -translate-x-1/2 flex-col items-center first:translate-x-0 last:-translate-x-full"
+              style={{ left: `${t * 10}%` }}
+            >
+              <span
+                className={`w-px bg-[#FFFFFF]/25 ${t % 5 === 0 ? "h-2" : "h-1"}`}
+              />
+              {t % 5 === 0 && (
+                <span
+                  className={`mt-0.5 text-[0.55rem] text-[#A3A3A3] ${MONO}`}
+                >
+                  {t * 10}
+                </span>
+              )}
+            </span>
+          ))}
+        </div>
       </div>
 
-      <ul className="mt-6 border-t border-[#FFFFFF]/10">
+      <ul className="mt-8 border-t border-[#FFFFFF]/10">
         {CRITERIA.map((c, i) => (
           <li
             key={c.label}
             onMouseEnter={() => setActive(i)}
             onMouseLeave={() => setActive(null)}
-            className="grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-3 border-b border-[#FFFFFF]/10 py-3.5 transition-colors hover:bg-[#FFFFFF]/[.03]"
+            className={`grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-3 border-b border-[#FFFFFF]/10 px-2 py-3.5 transition-colors ${
+              active === i ? "bg-[#D9A43B]/10" : ""
+            }`}
           >
             <span className="flex items-center gap-2">
               <span
