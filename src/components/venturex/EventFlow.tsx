@@ -29,11 +29,12 @@ const XS = FLOW.map((_, i) => (i / (N - 1)) * 100);
  * BODY_TOP: just under the shrunk headline (2rem padding + tag + gap = 4.75rem).
  * NUM_FS: giant number gets what is left after the headline, the step text (~12rem) and the track (~8.5rem);
  *   34vw keeps it medium-sized on phones (wider screens hit the 15rem cap first, so they are unchanged);
- *   100svh - 33rem keeps it from pushing the step text into the headline on short phones (iPhone SE).
+ *   100svh - 35.5rem keeps it from pushing the step text into the headline on short phones (iPhone SE);
+ *   the "+ max(0px, 100vw - 640px)" switches that limit off on screens wider than a phone.
  */
 const HEAD_FS = "clamp(1.9rem, min(6vw, 10svh), 4.8rem)";
 const BODY_TOP = `calc(4.75rem + 1.05 * ${HEAD_FS})`;
-const NUM_FS = `clamp(3.5rem, min(34vw, calc(100svh - 30.25rem - 1.05 * ${HEAD_FS}), calc(100svh - 33rem)), 15rem)`;
+const NUM_FS = `clamp(3.5rem, min(34vw, calc(100svh - 30.25rem - 1.05 * ${HEAD_FS}), calc(100svh - 35.5rem + max(0px, 100vw - 640px))), 15rem)`;
 
 /**
  * busybox-style pinned process.
@@ -157,7 +158,7 @@ export default function EventFlow() {
           </AnimatePresence>
 
           {/* scroll hint */}
-          <p className={`mt-6 flex items-center gap-2 text-[0.7rem] text-[#A3A3A3]/80 [@media(max-height:720px)]:hidden ${MONO}`}>
+          <p className={`mt-3 flex items-center gap-2 text-[0.7rem] text-[#A3A3A3]/80 sm:mt-6 ${MONO}`}>
             {active === N - 1 ? "Keep scrolling" : "Scroll down"}
             <motion.span animate={{ y: [0, 4, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}>
               <ArrowDown className="h-3.5 w-3.5 text-[#D9A43B]" />
