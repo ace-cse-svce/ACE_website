@@ -19,7 +19,7 @@ export default function Closing() {
         <GlassCube size={64} className="mx-auto mb-12" />
 
         <Reveal>
-          <h2 className={`${DISPLAY} text-[clamp(2.6rem,7.5vw,6rem)] leading-[0.95]`}>
+          <h2 className={`${DISPLAY} text-[clamp(2rem,5vw,4.2rem)] leading-[0.95]`}>
             The problem is a surprise.
             <br />
             <span className={GOLD}>Your pitch shouldn't be.</span>

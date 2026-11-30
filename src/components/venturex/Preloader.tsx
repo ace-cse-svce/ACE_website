@@ -91,7 +91,7 @@ export default function Preloader({ onDone }: Props) {
 
           <span
             aria-hidden
-            className="absolute bottom-4 left-5 font-['JetBrains_Mono',ui-monospace,monospace] text-[clamp(3.5rem,12vw,8rem)] font-light leading-none tabular-nums text-[#FFFFFF]"
+            className="absolute bottom-4 left-5 font-['JetBrains_Mono',ui-monospace,monospace] text-[clamp(2.4rem,10vw,6rem)] font-light leading-none tabular-nums text-[#FFFFFF]"
           >
             {String(pct).padStart(3, "0")}%
           </span>

@@ -29,7 +29,7 @@ const XS = FLOW.map((_, i) => (i / (N - 1)) * 100);
  * BODY_TOP: just under the shrunk headline (2rem padding + tag + gap = 4.75rem).
  * NUM_FS: giant number gets what is left after the headline, the step text (~12rem) and the track (~8.5rem).
  */
-const HEAD_FS = "clamp(2.6rem, min(9vw, 13svh), 6.5rem)";
+const HEAD_FS = "clamp(1.9rem, min(6vw, 10svh), 4.8rem)";
 const BODY_TOP = `calc(4.75rem + 1.05 * ${HEAD_FS})`;
 const NUM_FS = `clamp(5rem, min(48vw, calc(100svh - 30.25rem - 1.05 * ${HEAD_FS})), 15rem)`;
 
@@ -96,7 +96,7 @@ export default function EventFlow() {
           >
             From check-in
             <br />
-            <span className="bg-gradient-to-b from-[#FFC72C] to-[#B8862A] bg-clip-text text-transparent">to winning pitch</span>
+            <span className="bg-gradient-to-b from-[#FFC72C] to-[#B8862A] bg-clip-text pr-[0.15em] text-transparent">to winning pitch</span>
           </motion.h2>
         </motion.div>
 

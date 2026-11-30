@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 /* Design tokens (poster theme). Kept separate from ui.tsx so fast-refresh lint stays clean. */
 export const GOLD = "text-[#D9A43B]";
-export const DISPLAY = "font-['Anton',Impact,sans-serif] uppercase tracking-[0.01em]";
+export const DISPLAY = "font-['Montserrat',system-ui,sans-serif] font-black italic uppercase tracking-[-0.02em]";
 export const MONO = "font-['JetBrains_Mono',ui-monospace,monospace] uppercase tracking-[0.14em]";
 export const BTN_GOLD =
   "inline-flex items-center gap-3 border-2 border-[#D9A43B] bg-[#D9A43B] px-6 py-3.5 text-xs font-bold text-[#000000] transition hover:bg-[#FFC72C] hover:shadow-[0_0_40px_rgba(217,164,59,.35)] " +

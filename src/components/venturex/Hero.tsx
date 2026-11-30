@@ -12,7 +12,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /** One headline line that slides up from behind a mask once the page is ready. */
 function MaskLine({ children, i, ready, className = "" }: { children: ReactNode; i: number; ready: boolean; className?: string }) {
   return (
-    <span className="-mb-[0.06em] block overflow-hidden pb-[0.06em]">
+    <span className="-mx-[0.2em] -mb-[0.06em] block overflow-hidden px-[0.2em] pb-[0.06em]">
       <motion.span
         className={`block ${className}`}
         initial={{ y: "110%" }}
@@ -65,40 +65,40 @@ export default function Hero({ ready }: { ready: boolean }) {
       >
         <Rays className="opacity-60" />
 
-        <div className="relative mx-auto grid max-w-[100rem] gap-12 px-5 lg:px-10 pb-16 pt-10 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1.15fr_.85fr] lg:items-center lg:gap-10 lg:py-6">
+        {/* ACE logo: top-left corner, in the strip beside the site navbar */}
+        <motion.img
+          {...fadeUp(0)}
+          src="/ace_logo.png"
+          alt="ACE – Association of Computer Engineers, Dept. of CSE, SVCE"
+          width={64}
+          height={64}
+          className="absolute left-4 top-[18px] z-10 h-12 w-12 object-contain sm:top-[22px] sm:h-14 sm:w-14 lg:left-8 lg:top-[18px] lg:h-16 lg:w-16"
+        />
+
+        <div className="relative mx-auto grid max-w-[100rem] gap-12 px-5 lg:px-10 pb-16 pt-10 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[auto_auto] lg:items-center lg:justify-center lg:gap-20 lg:py-4">
           {/* ---------- LEFT: giant type ---------- */}
           <div>
-            <motion.div {...fadeUp(0)}>
-              <img
-                src="/ace_logo.png"
-                alt="ACE – Association of Computer Engineers, Dept. of CSE, SVCE"
-                width={80}
-                height={80}
-                className="h-16 w-16 object-contain lg:h-[clamp(3rem,9svh,6rem)] lg:w-[clamp(3rem,9svh,6rem)]"
-              />
-            </motion.div>
-
-            <h1 className={`${DISPLAY} mt-6 leading-[0.95] lg:mt-3`}>
-              <MaskLine i={0} ready={ready} className="text-[clamp(4.5rem,14vw,11rem)] lg:text-[clamp(4.5rem,min(11vw,20svh),14rem)]">
+            <h1 className={`${DISPLAY} leading-[0.95]`}>
+              <MaskLine i={0} ready={ready} className="text-[clamp(2.6rem,12.5vw,7rem)] lg:text-[clamp(3.5rem,min(8vw,17svh),9.5rem)]">
                 Venture<span className={GOLD}>X</span>
               </MaskLine>
-              <MaskLine i={1} ready={ready} className="text-[clamp(1.9rem,5vw,3.6rem)] text-[#FFFFFF]/90 lg:text-[clamp(1.6rem,min(4.5vw,6.5svh),4.2rem)]">
+              <MaskLine i={1} ready={ready} className="text-[clamp(1.3rem,5.6vw,2.6rem)] text-[#FFFFFF]/90 lg:text-[clamp(1.4rem,min(3.4vw,5.5svh),3.4rem)]">
                 Think. Strategize.
               </MaskLine>
-              <MaskLine i={2} ready={ready} className={`text-[clamp(1.9rem,5vw,3.6rem)] lg:text-[clamp(1.6rem,min(4.5vw,6.5svh),4.2rem)] ${GOLD}`}>
+              <MaskLine i={2} ready={ready} className={`text-[clamp(1.3rem,5.6vw,2.6rem)] lg:text-[clamp(1.4rem,min(3.4vw,5.5svh),3.4rem)] ${GOLD}`}>
                 Innovate. Pitch.
               </MaskLine>
             </h1>
 
             <motion.div {...fadeUp(0.55)}>
-              <p className="mt-8 max-w-xl text-[#A3A3A3] lg:mt-4 xl:max-w-2xl xl:text-lg">
+              <p className="mt-8 max-w-xl text-[#A3A3A3] lg:mt-[3svh] xl:max-w-2xl xl:text-lg">
                 An unexpected <span className="text-[#FFFFFF]">problem</span>. An innovative{" "}
                 <span className="text-[#FFFFFF]">solution</span>. A winning <span className="text-[#FFFFFF]">pitch</span>. Teams of{" "}
                 {EVENT.teamSize} turn a surprise business problem into a startup and pitch it to the judges, with no AI and no internet.
               </p>
 
               {/* meta cells */}
-              <dl className="mt-8 grid grid-cols-3 border border-[#D9A43B]/25 lg:mt-4">
+              <dl className="mt-8 grid grid-cols-3 border border-[#D9A43B]/25 lg:mt-[3svh]">
                 {[
                   ["Date", EVENT.dateLabel],
                   ["Time", EVENT.timeLabel],
@@ -111,7 +111,7 @@ export default function Hero({ ready }: { ready: boolean }) {
                 ))}
               </dl>
 
-              <div className="mt-8 flex flex-wrap gap-3 lg:mt-4">
+              <div className="mt-8 flex flex-wrap gap-3 lg:mt-[3svh]">
                 <a href="#register" className={BTN_GOLD}>
                   Register your team <ArrowRight className="h-4 w-4" />
                 </a>

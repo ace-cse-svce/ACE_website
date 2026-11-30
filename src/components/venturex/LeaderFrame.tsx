@@ -81,7 +81,7 @@ export default function LeaderFrame({ ready }: { ready: boolean }) {
                   className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_50%_35%,#2E2200_0%,#0A0A0A_70%)]"
                 >
                   <span
-                    className={`${DISPLAY} bg-gradient-to-b from-[#FFC72C] to-[#8A6418] bg-clip-text text-[9rem] leading-none text-transparent`}
+                    className={`${DISPLAY} bg-gradient-to-b from-[#FFC72C] to-[#8A6418] bg-clip-text px-[0.12em] text-[9rem] leading-none text-transparent`}
                   >
                     {initialsOf(leader.name)}
                   </span>
@@ -101,7 +101,7 @@ export default function LeaderFrame({ ready }: { ready: boolean }) {
                 exit={{ opacity: 0 }}
                 transition={{ duration: reduced ? 0 : 0.6, delay: reduced ? 0 : 0.15, ease: EASE }}
               >
-                <p className={`${DISPLAY} text-3xl leading-none text-[#FFFFFF]`}>{leader.name}</p>
+                <p className={`${DISPLAY} text-2xl leading-tight text-[#FFFFFF]`}>{leader.name}</p>
                 <p className={`mt-2 text-[0.62rem] uppercase tracking-[0.18em] text-[#D9A43B] ${MONO}`}>{leader.role}</p>
                 <blockquote className="mt-3 border-l-2 border-[#D9A43B] pl-3 text-[0.8rem] leading-relaxed text-[#E5E5E5]">
                   “{leader.quote}”

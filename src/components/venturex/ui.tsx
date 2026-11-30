@@ -27,7 +27,7 @@ export const Tag = ({ children, className = "" }: { children: ReactNode; classNa
 export const Title = ({ tag, white, gold, center, className = "" }: { tag: string; white: string; gold: string; center?: boolean; className?: string }) => (
   <Reveal className={`${center ? "text-center" : ""} ${className}`}>
     <Tag>{tag}</Tag>
-    <h2 className={`${DISPLAY} mt-5 text-[clamp(3rem,9vw,7.5rem)] leading-[0.88]`}>
+    <h2 className={`${DISPLAY} mt-5 text-[clamp(2.2rem,6.5vw,5.5rem)] leading-[0.88]`}>
       {white} <span className={GOLD}>{gold}</span>
     </h2>
   </Reveal>

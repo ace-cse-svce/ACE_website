@@ -37,7 +37,7 @@ export default function VentureXFooter({ paused, onTogglePause }: Props) {
         whileInView={{ y: "18%", opacity: 1 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-        className={`${DISPLAY} mt-6 select-none whitespace-nowrap bg-gradient-to-b from-[#D9A43B] to-[#D9A43B]/5 bg-clip-text text-center text-[24vw] leading-[0.8] text-transparent`}
+        className={`${DISPLAY} mt-6 select-none whitespace-nowrap bg-gradient-to-b from-[#D9A43B] to-[#D9A43B]/5 bg-clip-text text-center text-[15vw] leading-[0.8] text-transparent`}
       >
         {EVENT.name}
       </motion.p>

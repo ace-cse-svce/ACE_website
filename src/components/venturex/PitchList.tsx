@@ -44,7 +44,7 @@ export default function PitchList() {
                 </span>
 
                 <h3
-                  className={`${DISPLAY} text-[clamp(1.5rem,4vw,3rem)] leading-none transition-colors group-hover:text-[#000000]`}
+                  className={`${DISPLAY} text-[clamp(1.2rem,3vw,2.4rem)] leading-none transition-colors group-hover:text-[#000000]`}
                 >
                   {p.title}
                 </h3>

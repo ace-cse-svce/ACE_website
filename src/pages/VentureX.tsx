@@ -71,7 +71,7 @@ export default function VentureX() {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&family=Caveat:wght@600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800;1,900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&family=Caveat:wght@600&display=swap"
           rel="stylesheet"
         />
       </Helmet>
