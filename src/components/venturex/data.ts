@@ -122,7 +122,7 @@ export type Leader = {
   quote: string;
   /** Photo URL (R2 public URL or an imported asset). Leave empty to show initials. */
   photo?: string;
-  /** CSS object-position for the photo, to keep the face in view (default "50% 0%"). */
+  /** CSS object-position for the photo, to keep the face in view (default "50% 0%" = centred, top-aligned). */
   focus?: string;
 };
 

@@ -69,15 +69,25 @@ export default function LeaderFrame({ ready }: { ready: boolean }) {
               transition={{ duration: reduced ? 0 : 0.8, ease: EASE }}
             >
               {showPhoto ? (
-                <img
-                  src={leader.photo}
-                  alt={`Portrait of ${leader.name}`}
-                  onError={() =>
-                    setFailed((f) => ({ ...f, [leader.name]: true }))
-                  }
-                  className="h-full w-full object-cover"
-                  style={{ objectPosition: leader.focus ?? "50% 0%" }}
-                />
+                <>
+                  {/* blurred copy fills the frame behind… */}
+                  <img
+                    src={leader.photo}
+                    alt=""
+                    aria-hidden
+                    className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-xl"
+                  />
+                  {/* …the whole photo, zoomed out so the full face and shoulders show */}
+                  <img
+                    src={leader.photo}
+                    alt={`Portrait of ${leader.name}`}
+                    onError={() =>
+                      setFailed((f) => ({ ...f, [leader.name]: true }))
+                    }
+                    className="relative h-full w-full object-contain"
+                    style={{ objectPosition: leader.focus ?? "50% 0%" }}
+                  />
+                </>
               ) : (
                 <div
                   aria-hidden
