@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion, useMotionValue, useReducedMotionConfig, useSpring } from "framer-motion";
+import { motion, useMotionValue } from "framer-motion";
 
 /** Elements that turn the ring into the negative mask: the ACE logo, headings and buttons / links. */
 const GROW_ON = "img[src$='ace_logo.png'], h1, h2, a, button, [role='button']";
@@ -14,21 +14,18 @@ html.vx-cursor input, html.vx-cursor textarea, html.vx-cursor select { cursor: t
 `;
 
 /**
- * Custom cursor: a dot (follows exactly) inside a ring (follows with a little lag).
+ * Custom cursor: a dot inside a ring, both locked to the pointer (no lag).
  * Both use mix-blend-mode "difference", so they read on dark and light areas.
  * Over the ACE logo, headings and buttons the ring grows and fills → negative-mask effect.
- * Mouse devices only (no touch). Reduced motion / "Pause motion": the ring follows without lag.
+ * Mouse devices only (no touch).
  */
 export default function NegativeCursor() {
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
   const [grow, setGrow] = useState(false);
-  const reduced = useReducedMotionConfig();
 
   const x = useMotionValue(-200);
   const y = useMotionValue(-200);
-  const sx = useSpring(x, { stiffness: 450, damping: 38, mass: 0.5 });
-  const sy = useSpring(y, { stiffness: 450, damping: 38, mass: 0.5 });
 
   // only on devices with a real mouse
   useEffect(() => {
@@ -75,8 +72,8 @@ export default function NegativeCursor() {
           marginLeft: -SIZE / 2,
           marginTop: -SIZE / 2,
           borderWidth: BORDER,
-          x: reduced ? x : sx,
-          y: reduced ? y : sy,
+          x,
+          y,
         }}
         initial={{ scale: RING, opacity: 0, backgroundColor: "rgba(255,255,255,0)" }}
         animate={{
