@@ -98,6 +98,9 @@ async function callScript(init?: RequestInit): Promise<ScriptResponse> {
       throw new Error(
         "The server took too long. Check your connection and try again.",
       );
+    // fetch rejects with a TypeError ("Failed to fetch") when offline or when the server blocks the request
+    if (e instanceof TypeError)
+      throw new Error("Couldn't reach the registration server. Check your connection and try again.");
     throw e instanceof Error
       ? e
       : new Error("Network error. Please try again.");
