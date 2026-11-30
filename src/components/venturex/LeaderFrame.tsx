@@ -72,8 +72,11 @@ export default function LeaderFrame({ ready }: { ready: boolean }) {
                 <img
                   src={leader.photo}
                   alt={`Portrait of ${leader.name}`}
-                  onError={() => setFailed((f) => ({ ...f, [leader.name]: true }))}
-                  className="h-full w-full object-cover object-top"
+                  onError={() =>
+                    setFailed((f) => ({ ...f, [leader.name]: true }))
+                  }
+                  className="h-full w-full object-cover"
+                  style={{ objectPosition: leader.focus ?? "50% 0%" }}
                 />
               ) : (
                 <div
@@ -91,18 +94,37 @@ export default function LeaderFrame({ ready }: { ready: boolean }) {
           </AnimatePresence>
 
           {/* bottom fade + name + quote (quote sits inside the frame so the hero fits one screen) */}
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#000000] via-[#000000]/80 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-5" aria-live={playing ? "off" : "polite"}>
+          {/* fade only behind the text (bottom ~45%), so faces higher up stay clear */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-[#000000] from-25% via-[#000000]/70 to-transparent"
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 p-5"
+            aria-live={playing ? "off" : "polite"}
+          >
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
                 key={leader.name}
                 initial={reduced ? false : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: reduced ? 0 : 0.6, delay: reduced ? 0 : 0.15, ease: EASE }}
+                transition={{
+                  duration: reduced ? 0 : 0.6,
+                  delay: reduced ? 0 : 0.15,
+                  ease: EASE,
+                }}
               >
-                <p className={`${DISPLAY} text-2xl leading-tight text-[#FFFFFF]`}>{leader.name}</p>
-                <p className={`mt-2 text-[0.62rem] uppercase tracking-[0.18em] text-[#D9A43B] ${MONO}`}>{leader.role}</p>
+                <p
+                  className={`${DISPLAY} text-2xl leading-tight text-[#FFFFFF]`}
+                >
+                  {leader.name}
+                </p>
+                <p
+                  className={`mt-2 text-[0.62rem] uppercase tracking-[0.18em] text-[#D9A43B] ${MONO}`}
+                >
+                  {leader.role}
+                </p>
                 <blockquote className="mt-3 border-l-2 border-[#D9A43B] pl-3 text-[0.8rem] leading-relaxed text-[#E5E5E5]">
                   “{leader.quote}”
                 </blockquote>
@@ -125,9 +147,14 @@ export default function LeaderFrame({ ready }: { ready: boolean }) {
       </div>
 
       {/* controls */}
-      <div className={`mt-3 flex items-center justify-between px-2 text-[0.62rem] text-[#A3A3A3] ${MONO}`}>
+      <div
+        className={`mt-3 flex items-center justify-between px-2 text-[0.62rem] text-[#A3A3A3] ${MONO}`}
+      >
         <span>
-          <span className="text-[#D9A43B]">{String(i + 1).padStart(2, "0")}</span> / {String(n).padStart(2, "0")}
+          <span className="text-[#D9A43B]">
+            {String(i + 1).padStart(2, "0")}
+          </span>{" "}
+          / {String(n).padStart(2, "0")}
         </span>
         <div className="flex items-center gap-1">
           <button

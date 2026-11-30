@@ -24,39 +24,86 @@ export const EVENT = {
 };
 
 export const STATS = [
-  { n: "2", title: "Members / Team", text: "Work as a pair to analyse, plan and pitch." },
-  { n: "25", title: "Teams Max", text: "Limited slots. Register early to get in." },
-  { n: "3", title: "Hours", text: "From surprise problem to final pitch in one morning." },
-  { n: "1", title: "Surprise Problem", text: "Revealed only when the event begins." },
+  {
+    n: "2",
+    title: "Members / Team",
+    text: "Work as a pair to analyse, plan and pitch.",
+  },
+  {
+    n: "25",
+    title: "Teams Max",
+    text: "Limited slots. Register early to get in.",
+  },
+  {
+    n: "3",
+    title: "Hours",
+    text: "From surprise problem to final pitch in one morning.",
+  },
+  {
+    n: "1",
+    title: "Surprise Problem",
+    text: "Revealed only when the event begins.",
+  },
 ];
 
 export const FLOW = [
   { title: "Check-in", text: "Teams report with their own laptops." },
-  { title: "Problem Reveal", text: "A surprise business problem is announced." },
-  { title: "Build", text: "Analyse, strategise and create your pitch deck offline." },
+  {
+    title: "Problem Reveal",
+    text: "A surprise business problem is announced.",
+  },
+  {
+    title: "Build",
+    text: "Analyse, strategise and create your pitch deck offline.",
+  },
   { title: "Pitch", text: "Present to the judges within your time slot." },
-  { title: "Q&A + Results", text: "Defend your idea and wait for the winners to be announced." },
+  {
+    title: "Q&A + Results",
+    text: "Defend your idea and wait for the winners to be announced.",
+  },
 ];
 
 export const PITCH_POINTS = [
-  { title: "Problem Identification", text: "What is the problem, and why does it matter?" },
+  {
+    title: "Problem Identification",
+    text: "What is the problem, and why does it matter?",
+  },
   { title: "Target Audience", text: "Who experiences this problem?" },
   { title: "Proposed Solution", text: "What innovation are you introducing?" },
-  { title: "Business Model", text: "How will it earn revenue or sustain itself?" },
+  {
+    title: "Business Model",
+    text: "How will it earn revenue or sustain itself?",
+  },
   { title: "Market Potential", text: "Is there real demand for it?" },
-  { title: "Scalability", text: "Can it grow into new markets, regions or industries?" },
-  { title: "Competitive Advantage", text: "Why is it better than what already exists?" },
+  {
+    title: "Scalability",
+    text: "Can it grow into new markets, regions or industries?",
+  },
+  {
+    title: "Competitive Advantage",
+    text: "Why is it better than what already exists?",
+  },
   { title: "Implementation", text: "How would you bring it to life?" },
-  { title: "Financial Strategy", text: "What money, resources or partners would you need?" },
+  {
+    title: "Financial Strategy",
+    text: "What money, resources or partners would you need?",
+  },
 ];
 
 export const RULES: { text: string; ban?: boolean }[] = [
   { text: "Each team must have exactly 2 members." },
-  { text: "Bring your own laptop with offline presentation software (PowerPoint, LibreOffice, Keynote)." },
-  { text: "Using ChatGPT or any other AI tool means instant disqualification.", ban: true },
+  {
+    text: "Bring your own laptop with offline presentation software (PowerPoint, LibreOffice, Keynote).",
+  },
+  {
+    text: "Using ChatGPT or any other AI tool means instant disqualification.",
+    ban: true,
+  },
   { text: "No internet access during the preparation phase.", ban: true },
   { text: "The problem statement is revealed only when the event starts." },
-  { text: "Each team gets a fixed pitching time, followed by Q&A with the judges." },
+  {
+    text: "Each team gets a fixed pitching time, followed by Q&A with the judges.",
+  },
   { text: "The judges' decision is final." },
 ];
 
@@ -75,6 +122,8 @@ export type Leader = {
   quote: string;
   /** Photo URL (R2 public URL or an imported asset). Leave empty to show initials. */
   photo?: string;
+  /** CSS object-position for the photo, to keep the face in view (default "50% 0%"). */
+  focus?: string;
 };
 
 // Photos supplied by the club (src/assets/venturex/leaders). Remove `photo` to fall back to initials.
@@ -82,23 +131,37 @@ export const LEADERS: Leader[] = [
   {
     name: "Ratan Tata",
     role: "Former Chairman, Tata Group",
-    quote: "I don't believe in taking right decisions. I take decisions and then make them right.",
+    quote:
+      "I don't believe in taking right decisions. I take decisions and then make them right.",
     photo: ratanTata,
   },
   {
     name: "Dr. A.P.J. Abdul Kalam",
     role: "Former President of India",
-    quote: "Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.",
+    quote:
+      "Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.",
     photo: apjAbdulKalam,
   },
-  { name: "Steve Jobs", role: "Co-founder, Apple", quote: "Stay hungry. Stay foolish.", photo: steveJobs },
+  {
+    name: "Steve Jobs",
+    role: "Co-founder, Apple",
+    quote: "Stay hungry. Stay foolish.",
+    photo: steveJobs,
+  },
   {
     name: "Reid Hoffman",
     role: "Co-founder, LinkedIn",
-    quote: "If you are not embarrassed by the first version of your product, you've launched too late.",
+    quote:
+      "If you are not embarrassed by the first version of your product, you've launched too late.",
     photo: reidHoffman,
   },
-  { name: "Paul Graham", role: "Co-founder, Y Combinator", quote: "Make something people want.", photo: paulGraham },
+  {
+    name: "Paul Graham",
+    role: "Co-founder, Y Combinator",
+    quote: "Make something people want.",
+    photo: paulGraham,
+    focus: "78% 0%",
+  },
   {
     name: "Peter Drucker",
     role: "Father of Modern Management",
@@ -109,20 +172,59 @@ export const LEADERS: Leader[] = [
 
 // EDIT: add real phone numbers
 export const POCS = [
-  { name: "Sanjay Joshua", role: "Event Coordinator", phone: "+91 00000 00000" },
+  {
+    name: "Sanjay Joshua",
+    role: "Event Coordinator",
+    phone: "+91 00000 00000",
+  },
   { name: "Priyanka", role: "Event Coordinator", phone: "+91 00000 00000" },
 ];
 
 // Scrolling text strips under the hero
-export const MARQUEE_TOP = ["Think", "Strategize", "Innovate", "Pitch", "No AI", "No Internet", "Just Your Ideas"];
-export const MARQUEE_BOTTOM = ["FinTech", "AgriTech", "HealthTech", "EdTech", "Logistics", "Sustainability", "Retail", "Mobility"];
+export const MARQUEE_TOP = [
+  "Think",
+  "Strategize",
+  "Innovate",
+  "Pitch",
+  "No AI",
+  "No Internet",
+  "Just Your Ideas",
+];
+export const MARQUEE_BOTTOM = [
+  "FinTech",
+  "AgriTech",
+  "HealthTech",
+  "EdTech",
+  "Logistics",
+  "Sustainability",
+  "Retail",
+  "Mobility",
+];
 
 // EDIT: update once the prep and pitch durations are fixed
 export const FAQS = [
-  { q: "Who can participate?", a: "First-year students, in teams of exactly 2. Register your team using the form on this page." },
-  { q: "When do we get the problem statement?", a: "At the start of the event. Nobody sees it beforehand. It may be a common problem for everyone or a different one per team." },
-  { q: "Can we use the internet or AI tools?", a: "No. Using ChatGPT or any other AI tool, or going online during the preparation phase, means instant disqualification." },
-  { q: "What should we bring?", a: "Your own laptop with offline presentation software (PowerPoint, LibreOffice or Keynote) and a charger. Google Slides and Canva won't work without internet." },
-  { q: "How much time do we get?", a: "Preparation and pitching times will be announced before the event." },
-  { q: "How are teams judged?", a: "Problem understanding, innovation, feasibility, business strategy, scalability and pitching. The full weightage is listed in the Judging section." },
+  {
+    q: "Who can participate?",
+    a: "First-year students, in teams of exactly 2. Register your team using the form on this page.",
+  },
+  {
+    q: "When do we get the problem statement?",
+    a: "At the start of the event. Nobody sees it beforehand. It may be a common problem for everyone or a different one per team.",
+  },
+  {
+    q: "Can we use the internet or AI tools?",
+    a: "No. Using ChatGPT or any other AI tool, or going online during the preparation phase, means instant disqualification.",
+  },
+  {
+    q: "What should we bring?",
+    a: "Your own laptop with offline presentation software (PowerPoint, LibreOffice or Keynote) and a charger. Google Slides and Canva won't work without internet.",
+  },
+  {
+    q: "How much time do we get?",
+    a: "Preparation and pitching times will be announced before the event.",
+  },
+  {
+    q: "How are teams judged?",
+    a: "Problem understanding, innovation, feasibility, business strategy, scalability and pitching. The full weightage is listed in the Judging section.",
+  },
 ];
