@@ -17,7 +17,7 @@ import { pad } from "./useCountdown";
 /* =============================================================
    Config
    Apps Script web-app URL (see google-apps-script/venturex-registration.gs).
-   Set it in .env.local AND in Vercel → Settings → Environment Variables:
+   Set it in .env (next to VITE_RECRUITMENT_SHEET_URL) AND in Vercel → Settings → Environment Variables:
      VITE_VENTUREX_SCRIPT_URL=https://script.google.com/macros/s/XXXX/exec
    ============================================================= */
 const SCRIPT_URL =
@@ -32,13 +32,19 @@ const name = z
   .trim()
   .min(2, "Enter the full name")
   .max(60, "Too long");
-const email = z.string().trim().toLowerCase().email("Enter a valid email");
+// college email: 2026 + 2-letter dept code (cs, ad, it, ...) + 4 digits @svce.ac.in, e.g. 2026cs0182@svce.ac.in
+const email = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .regex(/^2026[a-z]{2}\d{4}@svce\.ac\.in$/, "Must be like 2026xxxxxx@svce.ac.in. Please correct it");
 const deptSec = z.string().trim().min(2, "e.g. CSE - A").max(20, "Too long");
 const regNo = z
   .string()
   .trim()
   .toUpperCase()
-  .regex(/^[A-Z0-9]{4,20}$/, "Letters and numbers only (4–20)");
+  // 2026 + 2-letter dept code + 4 digits, e.g. 2026CS0182
+  .regex(/^2026[A-Z]{2}\d{4}$/, "Must be like 2026AAXXXX (AA = dept like CS/AD, XXXX = 4 digits). Please correct it");
 
 const schema = z
   .object({
@@ -166,7 +172,7 @@ function Field({
         <p
           id={`${id}-err`}
           role="alert"
-          className={`mt-1.5 text-[0.68rem] text-[#FFC72C] ${MONO}`}
+          className="mt-1.5 font-['JetBrains_Mono',ui-monospace,monospace] text-[0.68rem] leading-relaxed text-[#FFC72C]"
         >
           ! {err}
         </p>
@@ -368,7 +374,7 @@ export default function RegisterForm() {
               name={`m${n}Email`}
               label="College email"
               type="email"
-              placeholder="2026csxxxx@svce.ac.in"
+              placeholder="2026xxxxxx@svce.ac.in"
               autoComplete={n === 1 ? "email" : "off"}
             />
             <Field
@@ -382,7 +388,7 @@ export default function RegisterForm() {
               {...f}
               name={`m${n}RegNo`}
               label="Reg No"
-              placeholder="2026csxxxx"
+              placeholder="2026AAXXXX"
               autoComplete="off"
             />
           </div>

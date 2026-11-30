@@ -314,7 +314,7 @@ export default function Home() {
                     key={platform}
                     whileHover={{ y: -5, scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    href={platform === 'Instagram' ? "https://www.instagram.com/acesvce?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw%3D%3D" : "https://www.linkedin.com/company/ace-svce/"}
+                    href={platform === 'Instagram' ? "https://www.instagram.com/acesvce/" : "https://www.linkedin.com/company/ace-svce/"}
                     className="flex-1 flex items-center justify-center gap-3 py-4 rounded-2xl glass-strong group"
                   >
                     <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-teal-400 flex items-center justify-center text-white shadow-glow">

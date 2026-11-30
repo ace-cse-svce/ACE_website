@@ -6,7 +6,7 @@ import { DISPLAY, MONO } from "./styles";
 import { Brackets } from "./ui";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const INTERVAL = 6500;
+const INTERVAL = 4000; // ms each leader stays on screen
 
 const initialsOf = (name: string) =>
   name
@@ -20,7 +20,7 @@ const initialsOf = (name: string) =>
 
 /**
  * Hero frame: ONE leader at a time – big portrait, small quote underneath.
- * Auto-advances; pauses on hover / focus and when motion is reduced or paused.
+ * Auto-advances; pauses on hover / focus and when motion is reduced.
  * Colour photo; initials are used until a photo URL is set in data.ts.
  */
 export default function LeaderFrame({ ready }: { ready: boolean }) {
@@ -66,7 +66,7 @@ export default function LeaderFrame({ ready }: { ready: boolean }) {
               initial={reduced ? false : { opacity: 0, scale: 1.06 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
-              transition={{ duration: reduced ? 0 : 0.8, ease: EASE }}
+              transition={{ duration: reduced ? 0 : 0.55, ease: EASE }}
             >
               {showPhoto ? (
                 <>
@@ -120,22 +120,22 @@ export default function LeaderFrame({ ready }: { ready: boolean }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{
-                  duration: reduced ? 0 : 0.6,
+                  duration: reduced ? 0 : 0.45,
                   delay: reduced ? 0 : 0.15,
                   ease: EASE,
                 }}
               >
                 <p
-                  className={`${DISPLAY} text-2xl leading-tight text-[#FFFFFF]`}
+                  className={`${DISPLAY} text-lg leading-tight text-[#FFFFFF] sm:text-xl`}
                 >
                   {leader.name}
                 </p>
                 <p
-                  className={`mt-2 text-[0.62rem] uppercase tracking-[0.18em] text-[#D9A43B] ${MONO}`}
+                  className={`mt-1.5 text-[0.55rem] uppercase tracking-[0.16em] text-[#D9A43B] ${MONO}`}
                 >
                   {leader.role}
                 </p>
-                <blockquote className="mt-3 border-l-2 border-[#D9A43B] pl-3 text-[0.8rem] leading-relaxed text-[#E5E5E5]">
+                <blockquote className="mt-2 border-l-2 border-[#D9A43B] pl-3 text-[0.72rem] leading-relaxed text-[#E5E5E5]">
                   “{leader.quote}”
                 </blockquote>
               </motion.div>

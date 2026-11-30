@@ -212,7 +212,7 @@ export default function Join() {
               The recruitment window for AY 2026-27 closed on 15 July 2026. Thanks for your interest —
               follow{" "}
               <a
-                href="https://www.instagram.com/acesvce"
+                href="https://www.instagram.com/acesvce/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary font-semibold hover:underline"

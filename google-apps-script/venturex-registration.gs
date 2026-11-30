@@ -43,8 +43,8 @@ const HEADERS = [
 ];
 const FIELDS = ["teamName", "m1Name", "m1Email", "m1DeptSec", "m1RegNo", "m2Name", "m2Email", "m2DeptSec", "m2RegNo"];
 const MAX_LEN = { teamName: 40, m1Name: 60, m2Name: 60, m1Email: 120, m2Email: 120, m1DeptSec: 20, m2DeptSec: 20, m1RegNo: 20, m2RegNo: 20 };
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const REGNO_RE = /^[A-Z0-9]{4,20}$/;
+const EMAIL_RE = /^2026[a-z]{2}\d{4}@svce\.ac\.in$/; // e.g. 2026cs0182@svce.ac.in
+const REGNO_RE = /^2026[A-Z]{2}\d{4}$/; // e.g. 2026CS0182
 
 /* ---------- helpers ---------- */
 function json_(obj) {
@@ -81,11 +81,11 @@ function clean_(raw) {
     if (v.length > MAX_LEN[f]) return { error: "One of the fields is too long." };
     if (f.endsWith("Email")) {
       v = v.toLowerCase();
-      if (!EMAIL_RE.test(v)) return { error: "Please enter valid email addresses." };
+      if (!EMAIL_RE.test(v)) return { error: "College email must be like 2026xxxxxx@svce.ac.in." };
     }
     if (f.endsWith("RegNo")) {
       v = v.toUpperCase();
-      if (!REGNO_RE.test(v)) return { error: "Register numbers can only contain letters and numbers." };
+      if (!REGNO_RE.test(v)) return { error: "Reg No must be like 2026AAXXXX (AA = dept, XXXX = 4 digits)." };
     }
     out[f] = v;
   }

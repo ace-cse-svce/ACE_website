@@ -14,6 +14,7 @@ export const EVENT = {
   name: "VentureX",
   // EDIT: set the real start time once fixed (IST). Drives the countdown.
   startsAt: new Date("2026-12-03T09:00:00+05:30"),
+  endsAt: new Date("2026-12-03T12:00:00+05:30"), // used for "Add to calendar"
   dateLabel: "3 December 2026",
   timeLabel: "9 AM – 12 PM",
   venue: "AT-Hall & CSLAB 01",
@@ -170,14 +171,14 @@ export const LEADERS: Leader[] = [
   },
 ];
 
-// EDIT: add real phone numbers
+// Event coordinators shown in the closing section
 export const POCS = [
   {
     name: "Sanjay Joshua",
     role: "Event Coordinator",
-    phone: "+91 00000 00000",
+    phone: "+91 73057 64336",
   },
-  { name: "Priyanka", role: "Event Coordinator", phone: "+91 00000 00000" },
+  { name: "Priyanka A", role: "Event Coordinator", phone: "+91 73057 03250" },
 ];
 
 // Scrolling text strips under the hero

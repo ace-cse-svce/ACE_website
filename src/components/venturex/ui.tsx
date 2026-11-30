@@ -1,16 +1,27 @@
-import type { ReactNode } from "react";
-import { motion, useReducedMotionConfig } from "framer-motion";
+import type { CSSProperties, ReactNode } from "react";
+import { useRef } from "react";
+import {
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useReducedMotionConfig,
+  useScroll,
+  useSpring,
+  useTransform,
+  useVelocity,
+} from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { DISPLAY, GOLD, MONO } from "./styles";
 
 /* ---------- reveal on scroll ---------- */
-export const Reveal = ({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) => (
+export const Reveal = ({ children, delay = 0, className = "", style }: { children: ReactNode; delay?: number; className?: string; style?: CSSProperties }) => (
   <motion.div
     className={className}
-    initial={{ opacity: 0, y: 28 }}
+    style={style}
+    initial={{ opacity: 0, y: 18 }}
     whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, amount: 0.2 }}
-    transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+    viewport={{ once: true, margin: "0px 0px -8% 0px" }} // starts as soon as it enters, not at 20% visible
+    transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
   >
     {children}
   </motion.div>
@@ -25,13 +36,42 @@ export const Tag = ({ children, className = "" }: { children: ReactNode; classNa
 );
 
 /* ---------- giant two-tone section title ---------- */
+const TITLE_EASE = [0.16, 1, 0.3, 1] as const;
+
+/** One title line sliding up out of a mask (same idea as the hero headline). */
+const TitleLine = ({ children, delay, className = "" }: { children: ReactNode; delay: number; className?: string }) => (
+  <span className="-mx-[0.2em] -mb-[0.08em] block overflow-hidden px-[0.2em] pb-[0.08em]">
+    <motion.span
+      className={`block ${className}`}
+      variants={{ hidden: { y: "105%" }, shown: { y: "0%" } }}
+      transition={{ duration: 0.65, delay, ease: TITLE_EASE }}
+    >
+      {children}
+    </motion.span>
+  </span>
+);
+
+/** Tag fades in, then the white line and the gold line rise out of their masks one after the other. */
 export const Title = ({ tag, white, gold, center, className = "" }: { tag: string; white: string; gold: string; center?: boolean; className?: string }) => (
-  <Reveal className={`${center ? "text-center" : ""} ${className}`}>
-    <Tag>{tag}</Tag>
+  <motion.div
+    className={`${center ? "text-center" : ""} ${className}`}
+    initial="hidden"
+    whileInView="shown"
+    viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+  >
+    <motion.div
+      variants={{ hidden: { opacity: 0, x: -10 }, shown: { opacity: 1, x: 0 } }}
+      transition={{ duration: 0.4, ease: TITLE_EASE }}
+    >
+      <Tag>{tag}</Tag>
+    </motion.div>
     <h2 className={`${DISPLAY} mt-5 text-[clamp(2.2rem,6.5vw,5.5rem)] leading-[0.88]`}>
-      {white} <span className={GOLD}>{gold}</span>
+      <TitleLine delay={0.05}>{white}</TitleLine>
+      <TitleLine delay={0.13} className={GOLD}>
+        {gold}
+      </TitleLine>
     </h2>
-  </Reveal>
+  </motion.div>
 );
 
 /* ---------- corner brackets ---------- */
@@ -49,26 +89,6 @@ export const Brackets = ({ size = 14, className = "" }: { size?: number; classNa
   );
 };
 
-/* ---------- crosshair + rays ---------- */
-const RAY_ANGLES = [-152, -128, -100, -64, -38, -14, 22, 48, 78, 112, 140, 168];
-export const Rays = ({ className = "" }: { className?: string }) => (
-  <svg aria-hidden className={`pointer-events-none absolute inset-0 h-full w-full ${className}`} preserveAspectRatio="none">
-    <line x1="50%" y1="0" x2="50%" y2="100%" stroke="rgba(217,164,59,.14)" />
-    <line x1="0" y1="50%" x2="100%" y2="50%" stroke="rgba(217,164,59,.14)" />
-    {RAY_ANGLES.map((a, i) => {
-      const r = 30 + (i % 3) * 9;
-      const x = 50 + Math.cos((a * Math.PI) / 180) * r;
-      const y = 50 + Math.sin((a * Math.PI) / 180) * r * 1.3;
-      return (
-        <g key={a}>
-          <line x1="50%" y1="50%" x2={`${x}%`} y2={`${y}%`} stroke="rgba(217,164,59,.18)" />
-          <circle cx={`${x}%`} cy={`${y}%`} r="2" fill="rgba(255,199,44,.5)" />
-        </g>
-      );
-    })}
-  </svg>
-);
-
 /* ---------- CSS-3D glass cube ---------- */
 export const GlassCube = ({ size = 90, className = "" }: { size?: number; className?: string }) => {
   const half = size / 2;
@@ -80,7 +100,7 @@ export const GlassCube = ({ size = 90, className = "" }: { size?: number; classN
     `rotateX(90deg) translateZ(${half}px)`,
     `rotateX(-90deg) translateZ(${half}px)`,
   ];
-  // Framer applies reducedMotion only when an animation starts → remount the loop when "Pause motion" flips
+  // Framer applies reducedMotion only when an animation starts → remount the loop when the reduced-motion setting flips
   const reduced = useReducedMotionConfig();
   return (
     <div className={`relative ${className}`} style={{ width: size, height: size, perspective: size * 6 }}>
@@ -108,21 +128,56 @@ export const GlassCube = ({ size = 90, className = "" }: { size?: number; classN
 };
 
 /* ---------- infinite marquee ---------- */
-export const Marquee = ({ items, reverse, className = "" }: { items: string[]; reverse?: boolean; className?: string }) => {
+export const Marquee = ({
+  items,
+  reverse,
+  className = "",
+  stitch = "",
+}: {
+  items: string[];
+  reverse?: boolean;
+  className?: string;
+  /** classes for the dashed "stitch" lines along both edges of the tape */
+  stitch?: string;
+}) => {
   const row = [...items, ...items, ...items];
-  const reduced = useReducedMotionConfig(); // see GlassCube
+  const reduced = useReducedMotionConfig();
+
+  // scroll-reactive ticker: base speed = half the strip every 28s; scrolling speeds it up,
+  // scrolling UP flips its direction, hovering slows it right down
+  const base = useMotionValue(0); // % offset, kept in (-50, 0]
+  const { scrollY } = useScroll();
+  const velocity = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 400 });
+  const boost = useTransform(velocity, [-2500, 0, 2500], [-5, 0, 5], { clamp: false });
+  const dir = useRef(reverse ? 1 : -1);
+  const hovered = useRef(false);
+
+  useAnimationFrame((_, dt) => {
+    if (reduced) return;
+    const b = boost.get();
+    if (b < -0.05) dir.current = reverse ? -1 : 1;
+    else if (b > 0.05) dir.current = reverse ? 1 : -1;
+    let move = dir.current * (50 / 28) * (Math.min(dt, 50) / 1000) * (1 + Math.abs(b));
+    if (hovered.current) move *= 0.15;
+    let v = base.get() + move;
+    if (v <= -50) v += 50;
+    if (v > 0) v -= 50;
+    base.set(v);
+  });
+  const x = useTransform(base, (v) => `${v}%`);
+
   return (
-    <div className={`flex overflow-hidden whitespace-nowrap ${className}`}>
-      <motion.div
-        key={String(reduced)}
-        className="flex shrink-0"
-        animate={{ x: reverse ? ["-50%", "0%"] : ["0%", "-50%"] }}
-        transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
-      >
+    <div
+      className={`relative flex overflow-hidden whitespace-nowrap ${className}`}
+      onPointerEnter={() => (hovered.current = true)}
+      onPointerLeave={() => (hovered.current = false)}
+    >
+      {stitch && <span aria-hidden className={`pointer-events-none absolute inset-x-0 inset-y-1 border-y border-dashed ${stitch}`} />}
+      <motion.div className="flex shrink-0 will-change-transform" style={{ x }}>
         {[...row, ...row].map((w, i) => (
-          <span key={i} className={`${DISPLAY} flex items-center px-5 text-[clamp(1.4rem,3vw,2.4rem)]`}>
+          <span key={i} className={`${DISPLAY} flex items-center px-4 text-[clamp(1.05rem,2.2vw,1.75rem)]`}>
             {w}
-            <span className="ml-10 text-[0.6em]">✱</span>
+            <span className="ml-8 inline-block animate-[spin_8s_linear_infinite] text-[0.6em] motion-reduce:animate-none">✱</span>
           </span>
         ))}
       </motion.div>
@@ -132,7 +187,7 @@ export const Marquee = ({ items, reverse, className = "" }: { items: string[]; r
 
 /* ---------- swap button: arrow circle slides across, white wipes in behind, label swaps ---------- */
 // hover and keyboard focus share the same state (classes written out in full so Tailwind generates them)
-const SWAP_T = "transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none";
+const SWAP_T = "transition-all duration-500 [transition-timing-function:cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none";
 const SWAP_SIZE = {
   md: {
     box: "h-14 pl-[4.25rem] pr-8 text-[0.72rem] tracking-[0.2em]",
@@ -216,5 +271,48 @@ export const SwapButton = (props: SwapProps) => {
     <button type={b.type ?? "button"} onClick={b.onClick} disabled={b.disabled} aria-pressed={b["aria-pressed"]} className={cls}>
       {inner}
     </button>
+  );
+};
+
+/* ---------- section entrances: each section arrives its own way ---------- */
+const FULL = "inset(0% 0% 0% 0%)";
+const ENTRANCES = {
+  // horizontal wipe with a short drift, like a slide transition
+  left: { from: { clipPath: "inset(0% 100% 0% 0%)", x: -24 }, to: { clipPath: FULL, x: 0 } },
+  // curtain lifting off the stage, top edge first
+  down: { from: { clipPath: "inset(0% 0% 100% 0%)", y: -16 }, to: { clipPath: FULL, y: 0 } },
+  // camera aperture opening from the centre
+  iris: { from: { clipPath: "circle(0% at 50% 30%)" }, to: { clipPath: "circle(150% at 50% 30%)" } },
+  // stage spotlight switching on from above
+  spotlight: { from: { clipPath: "circle(0% at 50% 0%)", opacity: 0.4 }, to: { clipPath: "circle(160% at 50% 0%)", opacity: 1 } },
+  // a pitch slide pushed up onto the screen, tilting flat as it lands
+  deck: {
+    from: { y: 60, scale: 0.97, rotateX: 6, opacity: 0, transformPerspective: 1400 },
+    to: { y: 0, scale: 1, rotateX: 0, opacity: 1, transformPerspective: 1400 },
+  },
+  // tilts up off the floor in 3D
+  flip: { from: { rotateX: 14, y: 60, opacity: 0, transformPerspective: 1200 }, to: { rotateX: 0, y: 0, opacity: 1, transformPerspective: 1200 } },
+  // glides in sideways with a slant that straightens out
+  skew: { from: { x: "-8%", skewX: 6, opacity: 0 }, to: { x: "0%", skewX: 0, opacity: 1 } },
+} as const;
+
+/**
+ * Wraps a whole section. The OUTER box is the one watched for "in view": Chrome counts a fully clipped element
+ * as not visible, so a clipped box watching itself would never start. Clip-path is cleared when done
+ * so nothing stays clipped and sticky children keep working. Reduced motion → rendered as-is.
+ */
+export const SectionIn = ({ children, kind }: { children: ReactNode; kind: keyof typeof ENTRANCES }) => {
+  const reduced = useReducedMotionConfig();
+  if (reduced) return <>{children}</>;
+  const { from, to } = ENTRANCES[kind];
+  return (
+    <motion.div initial="from" whileInView="to" viewport={{ once: true, margin: "0px 0px -5% 0px" }}>
+      <motion.div
+        variants={{ from, to: { ...to, transitionEnd: { clipPath: "none" } } }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} // fast start, soft landing
+      >
+        {children}
+      </motion.div>
+    </motion.div>
   );
 };

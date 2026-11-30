@@ -16,27 +16,7 @@ import Closing from "@/components/venturex/Closing";
 import VentureXFooter from "@/components/venturex/VentureXFooter";
 import FloatingCta from "@/components/venturex/FloatingCta";
 import NegativeCursor from "@/components/venturex/NegativeCursor";
-
-const PAUSE_KEY = "venturex-motion-paused";
-
-/** Footer "Pause motion" button – remembered on this device. */
-function usePausedMotion() {
-  const [paused, setPaused] = useState(() => {
-    try {
-      return localStorage.getItem(PAUSE_KEY) === "1";
-    } catch {
-      return false;
-    }
-  });
-  useEffect(() => {
-    try {
-      localStorage.setItem(PAUSE_KEY, paused ? "1" : "0");
-    } catch {
-      /* ignore */
-    }
-  }, [paused]);
-  return [paused, () => setPaused((p) => !p)] as const;
-}
+import { SectionIn } from "@/components/venturex/ui";
 
 /** Alt+G toggles a 12-column layout grid (handy while designing, harmless for visitors). */
 function useGridOverlay() {
@@ -56,11 +36,10 @@ function useGridOverlay() {
 
 export default function VentureX() {
   const [ready, setReady] = useState(false);
-  const [paused, togglePaused] = usePausedMotion();
   const grid = useGridOverlay();
 
   return (
-    <MotionConfig reducedMotion={paused ? "always" : "user"}>
+    <MotionConfig reducedMotion="user">
       <Helmet>
         <title>VentureX – Startup Pitch Challenge | ACE, SVCE</title>
         <meta
@@ -85,15 +64,29 @@ export default function VentureX() {
         <div className="relative">
           <Hero ready={ready} />
 
-          <Challenge />
-          <EventFlow />
-          <PitchList />
-          <RulesJudging />
+          <SectionIn kind="left">
+            <Challenge />
+          </SectionIn>
+          <SectionIn kind="iris">
+            <EventFlow />
+          </SectionIn>
+          <SectionIn kind="skew">
+            <PitchList />
+          </SectionIn>
+          <SectionIn kind="deck">
+            <RulesJudging />
+          </SectionIn>
 
-          <RegisterSection />
-          <Faq />
-          <Closing />
-          <VentureXFooter paused={paused} onTogglePause={togglePaused} />
+          <SectionIn kind="down">
+            <RegisterSection />
+          </SectionIn>
+          <SectionIn kind="flip">
+            <Faq />
+          </SectionIn>
+          <SectionIn kind="spotlight">
+            <Closing />
+          </SectionIn>
+          <VentureXFooter />
         </div>
 
         {grid && (

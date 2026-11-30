@@ -16,6 +16,8 @@ export default function Navbar() {
   const navRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const isDarkThemeRoute = location.pathname.startsWith("/events/master-before-you-compete") || location.pathname.startsWith("/events/prompt-forge") || location.pathname.startsWith("/events/venturex");
 
+  // VentureX page: black + gold theme instead of the cyan accents
+  const vx = location.pathname.startsWith("/events/venturex");
   const isManualClick = useRef(false);
 
   // Update active pill position
@@ -134,7 +136,9 @@ export default function Navbar() {
           className={`pointer-events-auto relative flex items-center justify-between gap-4 transition-all duration-500 ${
             isDarkThemeRoute ? "w-auto ml-auto md:mx-auto" : "w-full md:w-auto"
           } ${
-            isDarkThemeRoute
+            vx
+              ? `p-1.5 rounded-full md:py-1.5 md:px-6 bg-[#000000]/75 backdrop-blur-[30px] border border-[#D9A43B]/30 ${isScrolled ? "shadow-[0_10px_30px_rgba(0,0,0,.6)]" : "shadow-lg"}`
+              : isDarkThemeRoute
               ? isScrolled
                 ? "p-1.5 rounded-full md:py-1.5 md:px-6 bg-[#13131A]/70 backdrop-blur-[30px] border border-[rgba(255,255,255,0.05)] shadow-xl"
                 : "p-1.5 rounded-full md:py-1.5 md:px-6 bg-[#13131A]/60 backdrop-blur-[30px] border border-[rgba(255,255,255,0.05)] shadow-lg"
@@ -159,11 +163,11 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-1 relative">
             {/* Manual sliding pill to fix layoutId scroll bug */}
             <motion.div
-              className={`absolute top-0 bottom-0 rounded-full overflow-hidden ${isDarkThemeRoute ? "bg-gradient-to-b from-white/[0.04] to-transparent border border-[#00F2FE]/50 shadow-[0_0_15px_rgba(0,242,254,0.1)]" : "bg-gradient-to-r from-teal-400 to-emerald-500 shadow-[0_4px_15px_rgba(20,184,166,0.3)]"}`}
+              className={`absolute top-0 bottom-0 rounded-full overflow-hidden ${vx ? "bg-gradient-to-b from-[#D9A43B]/15 to-transparent border border-[#D9A43B]/70 shadow-[0_0_16px_rgba(255,199,44,0.18)]" : isDarkThemeRoute ? "bg-gradient-to-b from-white/[0.04] to-transparent border border-[#00F2FE]/50 shadow-[0_0_15px_rgba(0,242,254,0.1)]" : "bg-gradient-to-r from-teal-400 to-emerald-500 shadow-[0_4px_15px_rgba(20,184,166,0.3)]"}`}
               animate={{ left: activeRect.left, width: activeRect.width }}
               transition={{ type: "spring", bounce: 0.25, duration: 0.5 }}
             >
-              {isDarkThemeRoute && <div className="absolute top-0 inset-x-2 h-[1px] bg-gradient-to-r from-transparent via-[#00F2FE] to-transparent opacity-90 shadow-[0_1px_8px_rgba(0,242,254,0.8)]" />}
+              {isDarkThemeRoute && <div className={`absolute top-0 inset-x-2 h-[1px] bg-gradient-to-r from-transparent ${vx ? "via-[#FFC72C]" : "via-[#00F2FE]"} to-transparent opacity-90 ${vx ? "shadow-[0_1px_8px_rgba(255,199,44,0.8)]" : "shadow-[0_1px_8px_rgba(0,242,254,0.8)]"}`} />}
             </motion.div>
 
             {navLinks.map((link) => {
@@ -176,13 +180,15 @@ export default function Navbar() {
                   onMouseEnter={() => setHoveredTab(link.name)}
                   onMouseLeave={() => setHoveredTab(null)}
                   className={`relative px-5 py-2 font-bold transition-all duration-300 rounded-full ${
-                    isDarkThemeRoute
+                    vx
+                      ? `font-['JetBrains_Mono',ui-monospace,monospace] text-[0.68rem] uppercase tracking-[0.14em] ${isActive ? "text-[#FFC72C]" : "text-[#A3A3A3] hover:text-[#FFC72C]"}`
+                      : isDarkThemeRoute
                       ? isActive ? "text-white text-xs tracking-wide" : "text-slate-300 opacity-60 hover:opacity-100 hover:text-white text-xs tracking-wide"
                       : isActive ? "text-sm text-white" : "text-sm text-zinc-700 hover:text-teal-700"
                   }`}
                 >
                   {(hoveredTab === link.name && !isActive) && (
-                    <motion.div layoutId="nav-spotlight" className={`absolute inset-0 rounded-full ${isDarkThemeRoute ? "bg-white/[0.02]" : "bg-teal-50/50"}`} transition={{ type: "spring", bounce: 0.2, duration: 0.6 }} />
+                    <motion.div layoutId="nav-spotlight" className={`absolute inset-0 rounded-full ${vx ? "bg-[#D9A43B]/[0.08]" : isDarkThemeRoute ? "bg-white/[0.02]" : "bg-teal-50/50"}`} transition={{ type: "spring", bounce: 0.2, duration: 0.6 }} />
                   )}
                   <span className="relative z-10">{link.name}</span>
                 </button>
@@ -205,7 +211,9 @@ export default function Navbar() {
               aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={isOpen}
               className={`p-2 rounded-full transition-colors active:scale-95 ${
-                isDarkThemeRoute
+                vx
+                  ? "text-[#D9A43B] hover:text-[#FFC72C] hover:bg-[#D9A43B]/10"
+                  : isDarkThemeRoute
                   ? "text-[#A1A1AA] hover:text-white hover:bg-white/5"
                   : "text-zinc-700 hover:text-teal-600 hover:bg-white/50"
               }`}
@@ -219,7 +227,7 @@ export default function Navbar() {
         <AnimatePresence>
           {isOpen && (
             <motion.div initial={{ opacity: 0, scale: 0.95, y: -20 }} animate={{ opacity: 1, scale: 1, y: 12 }} exit={{ opacity: 0, scale: 0.95, y: -10 }} className="pointer-events-auto absolute top-full left-4 right-4 md:hidden">
-              <div className={`${isDarkThemeRoute ? "bg-[#13131A]/95 border-[rgba(255,255,255,0.08)] shadow-2xl" : "bg-white/95 border-zinc-200/50 shadow-xl"} backdrop-blur-xl border rounded-2xl p-2 flex flex-col gap-1 overflow-hidden`}>
+              <div className={`${vx ? "bg-[#000000]/95 border-[#D9A43B]/30 shadow-2xl" : isDarkThemeRoute ? "bg-[#13131A]/95 border-[rgba(255,255,255,0.08)] shadow-2xl" : "bg-white/95 border-zinc-200/50 shadow-xl"} backdrop-blur-xl border rounded-2xl p-2 flex flex-col gap-1 overflow-hidden`}>
                 {navLinks.map((link, idx) => {
                   const isActive = activeTab === link.name;
                   return (
@@ -230,7 +238,9 @@ export default function Navbar() {
                       transition={{ delay: idx * 0.05 }}
                       onClick={() => handleNavClick(link)}
                       className={`w-full flex items-center justify-between p-4 rounded-xl text-left transition-all ${
-                        isActive
+                        vx
+                          ? `font-['JetBrains_Mono',ui-monospace,monospace] text-sm uppercase tracking-[0.14em] ${isActive ? "bg-[#D9A43B]/10 text-[#FFC72C] font-bold border border-[#D9A43B]/50" : "text-[#A3A3A3] hover:bg-[#D9A43B]/5 hover:text-[#FFC72C]"}`
+                          : isActive
                           ? isDarkThemeRoute
                             ? "bg-white/[0.08] text-white font-bold border border-[#00F2FE]/30 shadow-[0_0_15px_rgba(0,242,254,0.1)]"
                             : "bg-gradient-to-r from-teal-400 to-emerald-500 text-white font-bold shadow-md"
@@ -240,7 +250,7 @@ export default function Navbar() {
                       }`}
                     >
                       <span>{link.name}</span>
-                      {isActive && <div className={`w-2 h-2 rounded-full animate-pulse ${isDarkThemeRoute ? "bg-[#00F2FE]" : "bg-white"}`} />}
+                      {isActive && <div className={`w-2 h-2 rounded-full animate-pulse ${vx ? "bg-[#FFC72C]" : isDarkThemeRoute ? "bg-[#00F2FE]" : "bg-white"}`} />}
                     </motion.button>
                   );
                 })}

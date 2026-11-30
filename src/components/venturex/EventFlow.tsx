@@ -56,7 +56,7 @@ export default function EventFlow() {
   // dot on the track: per-step coordinates, smoothed with a spring (raw value when motion is reduced)
   const rawX = useTransform(scrollYProgress, STOPS, XS);
   const springX = useSpring(rawX, { stiffness: 140, damping: 24, mass: 0.6 });
-  const reduced = useReducedMotionConfig(); // respects OS setting AND the footer "Pause motion" button
+  const reduced = useReducedMotionConfig(); // respects OS setting
   const x = reduced ? rawX : springX;
   const dotX = useMotionTemplate`${x}%`;
   const fill = useTransform(x, [0, 100], [0, 1]);
@@ -99,7 +99,7 @@ export default function EventFlow() {
         </motion.div>
 
         {/* step body */}
-        <motion.div style={{ opacity: bodyOpacity, top: BODY_TOP }} className="absolute inset-x-0 bottom-36 flex flex-col items-center justify-center px-5">
+        <motion.div style={{ opacity: bodyOpacity, top: BODY_TOP }} className="absolute inset-x-0 bottom-56 flex flex-col sm:bottom-36 items-center justify-center px-5">
           {/* giant number */}
           <div className="relative w-full" style={{ height: NUM_FS }}>
             <AnimatePresence mode="popLayout" initial={false}>
@@ -144,7 +144,7 @@ export default function EventFlow() {
         </motion.div>
 
         {/* track: one node per step, a gold fill and a dot that follows scroll */}
-        <motion.div style={{ opacity: bodyOpacity }} className="absolute inset-x-0 bottom-24 mx-auto w-[min(56rem,calc(100%-3rem))]">
+        <motion.div style={{ opacity: bodyOpacity }} className="absolute inset-x-0 bottom-44 mx-auto sm:bottom-24 w-[min(56rem,calc(100%-3rem))]">
           <div className="relative h-px bg-[#D9A43B]/25">
             <motion.div style={{ scaleX: fill }} className="absolute inset-0 origin-left bg-[#D9A43B]" />
             {FLOW.map((s, i) => (

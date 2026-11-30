@@ -39,7 +39,7 @@ export default function PitchList() {
               {/* gold sweep on hover */}
               <span
                 aria-hidden
-                className="absolute inset-0 origin-left scale-x-0 bg-[#D9A43B] transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-x-100 motion-reduce:transition-none"
+                className="absolute inset-0 origin-left scale-x-0 bg-[#D9A43B] transition-transform duration-500 [transition-timing-function:cubic-bezier(.22,1,.36,1)] group-hover:scale-x-100 motion-reduce:transition-none"
               />
 
               <div className="relative grid grid-cols-[2.25rem_1fr_auto] items-center gap-x-4 gap-y-1 px-4 py-5 sm:grid-cols-[4rem_1.1fr_1fr_auto] sm:px-8 sm:py-6 lg:px-10">

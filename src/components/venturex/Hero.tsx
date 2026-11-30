@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { motion, useReducedMotionConfig } from "framer-motion";
+import { CalendarPlus, Clock, MapPin } from "lucide-react";
 import { EVENT, MARQUEE_BOTTOM, MARQUEE_TOP } from "./data";
 import { DISPLAY, GOLD, MONO } from "./styles";
-import { Marquee, Rays, SwapButton } from "./ui";
+import { Marquee, SwapButton } from "./ui";
 import LeaderFrame from "./LeaderFrame";
 import { pad, useCountdown } from "./useCountdown";
 
@@ -13,7 +14,7 @@ const WORDMARK = [..."VENTURE"].map((c) => ({ c, gold: false })).concat({ c: "X"
 /**
  * VENTUREX wordmark: split-letter reveal. Each letter rises out of a mask with a slight tilt and blur,
  * staggered left → right; the gold X lands last. The mask has side padding so italic glyphs are not clipped.
- * Reduced motion / "Pause motion": Framer skips the transforms; the blur (a filter) is dropped explicitly.
+ * Reduced motion: Framer skips the transforms; the blur (a filter) is dropped explicitly.
  */
 function SplitWordmark({ ready, className }: { ready: boolean; className: string }) {
   const reduced = useReducedMotionConfig();
@@ -58,6 +59,54 @@ function MaskLine({ children, i, ready, className = "" }: { children: ReactNode;
   );
 }
 
+/* ---------- date / time / venue: each cell is a shortcut ---------- */
+const gcalTime = (d: Date) => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
+const CAL_URL =
+  "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+  `&text=${encodeURIComponent(`${EVENT.name} – Startup Pitch Challenge`)}` +
+  `&dates=${gcalTime(EVENT.startsAt)}/${gcalTime(EVENT.endsAt)}` +
+  `&location=${encodeURIComponent(`${EVENT.venue}, ${EVENT.college}`)}` +
+  `&details=${encodeURIComponent(`Teams of ${EVENT.teamSize}. Bring a laptop with offline presentation software.`)}`;
+const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(EVENT.college)}`;
+
+function MetaCells() {
+  const t = useCountdown(EVENT.startsAt);
+  const when = t.done ? "Happening now" : t.days > 1 ? `In ${t.days} days` : t.days === 1 ? "Tomorrow" : `In ${t.hours}h ${t.mins}m`;
+  const cells = [
+    { k: "Date", v: EVENT.dateLabel, Icon: CalendarPlus, hint: "+ Add to calendar", href: CAL_URL, ext: true, tag: when },
+    { k: "Time", v: EVENT.timeLabel, Icon: Clock, hint: "→ See the flow", href: "#flow", ext: false, tag: "3 hrs" },
+    { k: "Venue", v: EVENT.venue, Icon: MapPin, hint: "↗ Open in Maps", href: MAPS_URL, ext: true, tag: "SVCE" },
+  ];
+  return (
+    <div className="mt-8 grid grid-cols-3 border border-[#D9A43B]/25 lg:mt-[3svh]">
+      {cells.map(({ k, v, Icon, hint, href, ext, tag }, i) => (
+        <a
+          key={k}
+          href={href}
+          {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          aria-label={`${k}: ${v}. ${hint.slice(2)}`}
+          className={`group relative overflow-hidden p-3 text-left sm:p-4 ${i ? "border-l border-[#D9A43B]/25" : ""}`}
+        >
+          {/* gold sweep on hover */}
+          <span
+            aria-hidden
+            className="absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-[#D9A43B]/20 to-transparent transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
+          />
+          <span className="relative flex items-start justify-between gap-2">
+            <span className={`text-[0.6rem] text-[#D9A43B] ${MONO}`}>{k}</span>
+            <Icon aria-hidden className="h-4 w-4 shrink-0 text-[#D9A43B]/50 transition duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:text-[#FFC72C]" />
+          </span>
+          <span className="relative mt-1 block text-[0.8rem] leading-snug sm:text-sm xl:text-base">{v}</span>
+          <span className={`relative mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.55rem] ${MONO}`}>
+            <span className="border border-[#D9A43B]/40 px-1.5 py-0.5 text-[#FFC72C]">{tag}</span>
+            <span className="hidden text-[#A3A3A3] transition-colors group-hover:text-[#FFC72C] sm:inline">{hint}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
 function Countdown() {
   const t = useCountdown(EVENT.startsAt);
   const cells = [
@@ -96,8 +145,6 @@ export default function Hero({ ready }: { ready: boolean }) {
         id="top"
         className="relative scroll-mt-20 overflow-hidden border-b border-[#D9A43B]/15 bg-[radial-gradient(ellipse_at_72%_40%,rgba(217,164,59,.18),transparent_55%)] pt-20"
       >
-        <Rays className="opacity-60" />
-
         {/* ACE logo: top-left corner, in the strip beside the site navbar */}
         <motion.img
           {...fadeUp(0)}
@@ -105,14 +152,14 @@ export default function Hero({ ready }: { ready: boolean }) {
           alt="ACE – Association of Computer Engineers, Dept. of CSE, SVCE"
           width={80}
           height={80}
-          className="absolute inset-x-0 top-[10px] z-10 mx-auto h-16 w-16 object-contain sm:h-20 sm:w-20 lg:left-8 lg:right-auto lg:mx-0"
+          className="absolute inset-x-0 top-[10px] z-10 mx-auto h-16 w-16 object-contain sm:h-20 sm:w-20 lg:left-16 lg:right-auto lg:top-7 lg:mx-0"
         />
 
         <div className="relative mx-auto grid max-w-[100rem] gap-12 px-5 lg:px-10 pb-16 pt-10 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[auto_auto] lg:items-center lg:justify-center lg:gap-20 lg:py-4">
           {/* ---------- LEFT: giant type (centred on phones, left-aligned on desktop) ---------- */}
           <div className="text-center lg:text-left">
-            <h1 className={`${DISPLAY} leading-[0.95]`}>
-              <SplitWordmark ready={ready} className="text-[clamp(2.8rem,15vw,7rem)] lg:text-[clamp(3.5rem,min(8vw,17svh),9.5rem)]" />
+            <h1 className={`${DISPLAY} leading-[0.95] max-sm:-mx-3`}>
+              <SplitWordmark ready={ready} className="text-[16vw] tracking-[-0.045em] sm:text-[clamp(2.8rem,15vw,7rem)] sm:tracking-[-0.02em] lg:text-[clamp(3.5rem,min(8vw,17svh),9.5rem)]" />
               <MaskLine i={1} ready={ready} className="text-[clamp(1.4rem,6.6vw,2.6rem)] text-[#FFFFFF]/90 lg:text-[clamp(1.4rem,min(3.4vw,5.5svh),3.4rem)]">
                 Think. Strategize.
               </MaskLine>
@@ -122,25 +169,20 @@ export default function Hero({ ready }: { ready: boolean }) {
             </h1>
 
             <motion.div {...fadeUp(0.55)}>
-              <p className="mx-auto mt-8 max-w-xl text-[#A3A3A3] lg:mx-0 lg:mt-[3svh] xl:max-w-2xl xl:text-lg">
+              {/* phones: short and punchy */}
+              <p className={`mt-6 text-[0.78rem] leading-loose text-[#A3A3A3] sm:hidden ${MONO}`}>
+                <span className="block text-[#FFFFFF]">Surprise problem. Teams of {EVENT.teamSize}.</span>
+                <span className="block">No AI. No internet.</span>
+                <span className="block text-[#FFC72C]">Just your pitch.</span>
+              </p>
+              <p className="mx-auto mt-8 hidden max-w-xl text-[#A3A3A3] sm:block lg:mx-0 lg:mt-[3svh] xl:max-w-2xl xl:text-lg">
                 An unexpected <span className="text-[#FFFFFF]">problem</span>. An innovative{" "}
                 <span className="text-[#FFFFFF]">solution</span>. A winning <span className="text-[#FFFFFF]">pitch</span>. Teams of{" "}
                 {EVENT.teamSize} turn a surprise business problem into a startup and pitch it to the judges, with no AI and no internet.
               </p>
 
               {/* meta cells */}
-              <dl className="mt-8 grid grid-cols-3 border border-[#D9A43B]/25 lg:mt-[3svh]">
-                {[
-                  ["Date", EVENT.dateLabel],
-                  ["Time", EVENT.timeLabel],
-                  ["Venue", EVENT.venue],
-                ].map(([k, v], i) => (
-                  <div key={k} className={`p-3 sm:p-4 ${i ? "border-l border-[#D9A43B]/25" : ""}`}>
-                    <dt className={`text-[0.6rem] text-[#D9A43B] ${MONO}`}>{k}</dt>
-                    <dd className="mt-1 text-[0.8rem] leading-snug sm:text-sm xl:text-base">{v}</dd>
-                  </div>
-                ))}
-              </dl>
+              <MetaCells />
 
               <div className="mt-8 flex flex-wrap justify-center gap-3 lg:mt-[3svh] lg:justify-start">
                 <SwapButton href="#register" label="Register your team" hoverLabel="Only 25 slots" />
@@ -164,10 +206,19 @@ export default function Hero({ ready }: { ready: boolean }) {
         </div>
       </header>
 
-      {/* ---------- double marquee ---------- */}
-      <div className="relative z-10 -my-2 overflow-hidden py-6" aria-hidden>
-        <Marquee items={MARQUEE_TOP} className="-mx-[5%] w-[110%] -rotate-[1.5deg] bg-[#D9A43B] py-2 text-[#000000]" />
-        <Marquee items={MARQUEE_BOTTOM} reverse className="-mx-[5%] mt-1 w-[110%] rotate-[1deg] border-y border-[#D9A43B]/40 bg-[#000000] py-2 text-[#FFFFFF]" />
+      {/* ---------- double marquee: two tapes crossing in an X (gold one on top) ---------- */}
+      <div className="relative z-10 overflow-hidden py-8" aria-hidden>
+        <Marquee
+          items={MARQUEE_TOP}
+          stitch="border-[#000000]/25"
+          className="relative z-10 -mx-[5%] w-[110%] -rotate-[2deg] bg-gradient-to-b from-[#E8B84A] via-[#D9A43B] to-[#B8862A] py-1.5 text-[#000000] shadow-[inset_0_2px_0_#FFD970,inset_0_-2px_0_#7A5512,0_14px_30px_rgba(0,0,0,.65)]"
+        />
+        <Marquee
+          items={MARQUEE_BOTTOM}
+          reverse
+          stitch="border-[#D9A43B]/35"
+          className="-mx-[5%] -mt-4 w-[110%] rotate-[1.5deg] border-y-2 border-[#D9A43B] bg-[#000000] py-1.5 text-[#FFFFFF] shadow-[0_14px_30px_rgba(0,0,0,.65)]"
+        />
       </div>
     </>
   );

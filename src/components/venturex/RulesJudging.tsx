@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView, useReducedMotionConfig } from "framer-motion";
 import { Ban } from "lucide-react";
 import { CRITERIA, RULES } from "./data";
 import { DISPLAY, GOLD, MONO } from "./styles";
@@ -107,16 +107,33 @@ const SHADES = [
   "#A97A22",
 ];
 
+const STEP_MS = 1800; // auto tour: time spent on each criterion
+
 function Judging() {
-  const [active, setActive] = useState<number | null>(null);
+  const [hover, setHover] = useState<number | null>(null);
+  const [auto, setAuto] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.4 });
+  const reduced = useReducedMotionConfig();
   const total = CRITERIA.reduce((sum, c) => sum + c.weight, 0);
 
+  // auto tour: steps through the criteria while on screen; hovering takes over and pauses it
+  const touring = inView && hover === null && !reduced;
+  useEffect(() => {
+    if (!touring) return;
+    const id = window.setInterval(() => setAuto((a) => (a + 1) % CRITERIA.length), STEP_MS);
+    return () => window.clearInterval(id);
+  }, [touring]);
+
+  const active = hover ?? (reduced ? null : auto);
+  const setActive = setHover;
+
   return (
-    <div>
+    <div ref={ref}>
       <Title tag="How you're scored" white="Judging" gold={`${total}%.`} />
 
       {/* score meter: the whole 100% as one bar, each slice a criterion.
-          Hover a slice or a row → the slice rises and the readout names it. */}
+          Auto-tours through the slices while on screen; hover a slice or a row to take over. */}
       <div className="mt-10" onMouseLeave={() => setActive(null)}>
         <div
           className={`mb-3 flex h-5 items-baseline justify-between gap-4 text-[0.65rem] ${MONO}`}
@@ -160,7 +177,7 @@ function Judging() {
                 initial={{ scaleY: 0 }}
                 whileInView={{ scaleY: 1 }}
                 viewport={{ once: true, amount: 1 }}
-                transition={{ duration: 0.5, delay: i * 0.09, ease: EASE }}
+                transition={{ duration: 0.5, delay: i * 0.05, ease: EASE }}
               >
                 <span
                   className={`text-[0.6rem] font-bold text-[#000000] ${MONO}`}
@@ -201,10 +218,21 @@ function Judging() {
             key={c.label}
             onMouseEnter={() => setActive(i)}
             onMouseLeave={() => setActive(null)}
-            className={`grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-3 border-b border-[#FFFFFF]/10 px-2 py-3.5 transition-colors ${
+            className={`relative grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-3 border-b border-[#FFFFFF]/10 px-2 py-3.5 transition-colors duration-300 ${
               active === i ? "bg-[#D9A43B]/10" : ""
             }`}
           >
+            {/* auto-tour timer: a gold line filling under the current row */}
+            {touring && active === i && (
+              <motion.span
+                key={auto}
+                aria-hidden
+                className="absolute bottom-[-1px] left-0 h-px bg-[#FFC72C]"
+                initial={{ width: "0%" }}
+                animate={{ width: "100%" }}
+                transition={{ duration: STEP_MS / 1000, ease: "linear" }}
+              />
+            )}
             <span className="flex items-center gap-2">
               <span
                 aria-hidden
@@ -221,7 +249,9 @@ function Judging() {
               {c.label}
             </span>
             <b
-              className={`${DISPLAY} pr-[0.1em] text-2xl leading-none tabular-nums ${GOLD}`}
+              className={`${DISPLAY} origin-right pr-[0.1em] text-2xl leading-none tabular-nums transition duration-300 ${
+                active === i ? "scale-125 text-[#FFC72C]" : GOLD
+              }`}
             >
               {c.weight}%
             </b>
@@ -237,7 +267,7 @@ export default function RulesJudging() {
   return (
     <section
       id="rules"
-      className="relative scroll-mt-20 border-y border-[#D9A43B]/15 bg-[#0A0A0A] py-24 md:py-32"
+      className="relative scroll-mt-20 py-24 md:py-32"
     >
       <div className="mx-auto grid max-w-[84rem] gap-20 px-6 sm:px-10 lg:grid-cols-2 lg:gap-24 lg:px-16 xl:px-20">
         <Rules />
