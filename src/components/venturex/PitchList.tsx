@@ -42,7 +42,7 @@ export default function PitchList() {
                 className="absolute inset-0 origin-left scale-x-0 bg-[#D9A43B] transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-x-100 motion-reduce:transition-none"
               />
 
-              <div className="relative grid grid-cols-[2.25rem_1fr_auto] items-center gap-x-4 gap-y-1 py-5 sm:grid-cols-[4rem_1.1fr_1fr_auto] sm:py-6">
+              <div className="relative grid grid-cols-[2.25rem_1fr_auto] items-center gap-x-4 gap-y-1 px-4 py-5 sm:grid-cols-[4rem_1.1fr_1fr_auto] sm:px-8 sm:py-6 lg:px-10">
                 <span
                   className={`text-xs text-[#A3A3A3] transition-colors duration-200 group-hover:text-[#000000] ${MONO}`}
                 >
