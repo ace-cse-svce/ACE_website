@@ -1,10 +1,10 @@
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
-import poster from "@/assets/venturex/venturex-poster.jpg";
 import { EVENT, MARQUEE_BOTTOM, MARQUEE_TOP } from "./data";
 import { BTN_GHOST, BTN_GOLD, DISPLAY, GOLD, MONO } from "./styles";
-import { Brackets, Marquee, Rays } from "./ui";
+import { Marquee, Rays } from "./ui";
+import LeaderFrame from "./LeaderFrame";
 import { pad, useCountdown } from "./useCountdown";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -50,64 +50,6 @@ function Countdown() {
   );
 }
 
-/** FIG. 01 poster: black & white by default, colour wipes up on hover / tap. */
-function PosterFigure({ ready }: { ready: boolean }) {
-  // hover previews colour on mouse devices; click / tap / Enter pins it
-  const [hovered, setHovered] = useState(false);
-  const [pinned, setPinned] = useState(false);
-  const colour = hovered || pinned;
-
-  return (
-    <motion.figure
-      initial={{ opacity: 0, y: 30 }}
-      animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-      transition={{ delay: 0.35, duration: 0.9, ease: EASE }}
-      className="mx-auto w-full max-w-md self-center"
-      onHoverStart={() => setHovered(true)}
-      onHoverEnd={() => setHovered(false)}
-    >
-      <button
-        type="button"
-        onClick={() => setPinned((p) => !p)}
-        aria-pressed={pinned}
-        aria-label={pinned ? "Unpin colour poster" : "Pin poster in colour"}
-        className="relative block w-full cursor-pointer p-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D9A43B]"
-      >
-        <Brackets size={18} />
-        <span className="relative block overflow-hidden">
-          <img src={poster} alt="VentureX event poster" className="block w-full grayscale" />
-          <motion.img
-            src={poster}
-            alt=""
-            aria-hidden
-            className="absolute inset-0 h-full w-full"
-            initial={{ clipPath: "inset(100% 0 0 0)" }}
-            animate={{ clipPath: colour ? "inset(0% 0 0 0)" : "inset(100% 0 0 0)" }}
-            transition={{ duration: 0.7, ease: EASE }}
-          />
-          {/* scan line */}
-          <motion.span
-            aria-hidden
-            className="absolute inset-x-0 h-px bg-[#F2C66D] shadow-[0_0_14px_#F2C66D]"
-            initial={{ top: "100%", opacity: 0 }}
-            animate={{ top: colour ? "0%" : "100%", opacity: colour ? [1, 1, 0] : 0 }}
-            transition={{ duration: 0.7, ease: EASE }}
-          />
-        </span>
-      </button>
-
-      <figcaption className={`mt-3 flex justify-between text-[0.62rem] text-[#B9AE9C] ${MONO}`}>
-        <span>Fig. 01 — {colour ? "Colour" : "B&W"}</span>
-        <span className="text-[#D9A43B]">{pinned ? "Pinned · tap to unpin" : "Hover · tap to pin"}</span>
-      </figcaption>
-
-      <div className="mt-6">
-        <Countdown />
-      </div>
-    </motion.figure>
-  );
-}
-
 export default function Hero({ ready }: { ready: boolean }) {
   const fadeUp = (delay: number) => ({
     initial: { opacity: 0, y: 16 },
@@ -126,8 +68,8 @@ export default function Hero({ ready }: { ready: boolean }) {
         <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-16 pt-10 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1.25fr_.75fr] lg:items-center lg:pt-12">
           {/* ---------- LEFT: giant type ---------- */}
           <div>
-            <motion.p {...fadeUp(0)} className={`flex flex-wrap items-center gap-2 text-[0.68rem] text-[#B9AE9C] ${MONO}`}>
-              <span className="h-2 w-2 bg-[#D9A43B]" /> ACE · Dept. of CSE · SVCE presents
+            <motion.p {...fadeUp(0)} className={`flex flex-wrap items-center gap-3 text-[0.68rem] text-[#B9AE9C] ${MONO}`}>
+              <img src="/ace_logo.png" alt="ACE logo" width={48} height={48} className="h-12 w-12 object-contain" /> ACE · Dept. of CSE · SVCE presents
             </motion.p>
 
             <h1 className={`${DISPLAY} mt-6 leading-[0.95]`}>
@@ -174,8 +116,18 @@ export default function Hero({ ready }: { ready: boolean }) {
             </motion.div>
           </div>
 
-          {/* ---------- RIGHT: poster + countdown ---------- */}
-          <PosterFigure ready={ready} />
+          {/* ---------- RIGHT: leader frame + countdown ---------- */}
+          <div className="mx-auto w-full max-w-md self-center">
+            <LeaderFrame ready={ready} />
+            <motion.div
+              className="mt-6"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: ready ? 1 : 0 }}
+              transition={{ delay: 0.6, duration: 0.8 }}
+            >
+              <Countdown />
+            </motion.div>
+          </div>
         </div>
       </header>
 

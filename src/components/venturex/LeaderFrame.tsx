@@ -1,0 +1,166 @@
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { LEADERS } from "./data";
+import { DISPLAY, MONO } from "./styles";
+import { Brackets } from "./ui";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+const INTERVAL = 6500;
+
+const initialsOf = (name: string) =>
+  name
+    .replace(/^(dr|mr|mrs|ms)\.?\s+/i, "")
+    .split(/\s+/)
+    .filter((w) => /[A-Za-z]/.test(w[0]))
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
+/**
+ * Hero frame: ONE leader at a time – big portrait, small quote underneath.
+ * Auto-advances; pauses on hover / focus and when motion is reduced or paused.
+ * Photo shows B&W; initials are used until a photo URL is set in data.ts.
+ */
+export default function LeaderFrame({ ready }: { ready: boolean }) {
+  const reduced = useReducedMotionConfig();
+  const [i, setI] = useState(0);
+  const [hold, setHold] = useState(false);
+  const [failed, setFailed] = useState<Record<string, boolean>>({});
+  const n = LEADERS.length;
+  const leader = LEADERS[i];
+  const playing = ready && !hold && !reduced;
+
+  useEffect(() => {
+    if (!playing) return;
+    const t = window.setTimeout(() => setI((v) => (v + 1) % n), INTERVAL);
+    return () => window.clearTimeout(t);
+  }, [i, playing, n]);
+
+  const go = (d: number) => setI((v) => (v + d + n) % n);
+  const showPhoto = !!leader.photo && !failed[leader.name];
+
+  return (
+    <motion.figure
+      initial={{ opacity: 0, y: 30 }}
+      animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+      transition={{ delay: 0.35, duration: 0.9, ease: EASE }}
+      className="mx-auto w-full max-w-md self-center"
+      onMouseEnter={() => setHold(true)}
+      onMouseLeave={() => setHold(false)}
+      onFocus={() => setHold(true)}
+      onBlur={() => setHold(false)}
+      aria-roledescription="carousel"
+      aria-label="Words from great leaders"
+    >
+      <div className="relative p-2">
+        <Brackets size={18} />
+
+        {/* portrait */}
+        <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#120E07]">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.div
+              key={leader.name}
+              className="absolute inset-0"
+              initial={reduced ? false : { opacity: 0, scale: 1.06 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
+              transition={{ duration: reduced ? 0 : 0.8, ease: EASE }}
+            >
+              {showPhoto ? (
+                <img
+                  src={leader.photo}
+                  alt={`Portrait of ${leader.name}`}
+                  onError={() => setFailed((f) => ({ ...f, [leader.name]: true }))}
+                  className="h-full w-full object-cover object-top grayscale"
+                />
+              ) : (
+                <div
+                  aria-hidden
+                  className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_50%_35%,#3A2A0C_0%,#120E07_70%)]"
+                >
+                  <span
+                    className={`${DISPLAY} bg-gradient-to-b from-[#F2C66D] to-[#8A6418] bg-clip-text text-[9rem] leading-none text-transparent`}
+                  >
+                    {initialsOf(leader.name)}
+                  </span>
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
+
+          {/* bottom fade + name */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0B0905] via-[#0B0905]/70 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 p-5">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.div
+                key={leader.name}
+                initial={reduced ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: reduced ? 0 : 0.6, delay: reduced ? 0 : 0.15, ease: EASE }}
+              >
+                <p className={`${DISPLAY} text-3xl leading-none text-[#F4EBDD]`}>{leader.name}</p>
+                <p className={`mt-2 text-[0.62rem] uppercase tracking-[0.18em] text-[#D9A43B] ${MONO}`}>{leader.role}</p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* progress */}
+          {playing && (
+            <motion.span
+              key={i}
+              aria-hidden
+              className="absolute inset-x-0 top-0 h-[2px] origin-left bg-[#F2C66D]"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: INTERVAL / 1000, ease: "linear" }}
+            />
+          )}
+        </div>
+      </div>
+
+      {/* quote */}
+      <div className="mt-4 min-h-[4.5rem] px-2" aria-live={playing ? "off" : "polite"}>
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.blockquote
+            key={leader.name}
+            initial={reduced ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduced ? 0 : 0.5, delay: reduced ? 0 : 0.2 }}
+            className="border-l-2 border-[#D9A43B] pl-4 text-sm leading-relaxed text-[#B9AE9C]"
+          >
+            “{leader.quote}”
+          </motion.blockquote>
+        </AnimatePresence>
+      </div>
+
+      {/* controls */}
+      <div className={`mt-3 flex items-center justify-between px-2 text-[0.62rem] text-[#B9AE9C] ${MONO}`}>
+        <span>
+          <span className="text-[#D9A43B]">{String(i + 1).padStart(2, "0")}</span> / {String(n).padStart(2, "0")}
+        </span>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => go(-1)}
+            aria-label="Previous leader"
+            className="grid h-8 w-8 place-items-center border border-[#D9A43B]/40 text-[#D9A43B] transition-colors hover:bg-[#D9A43B] hover:text-[#0B0905] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D9A43B] motion-reduce:transition-none"
+          >
+            <ChevronLeft className="h-4 w-4" aria-hidden />
+          </button>
+          <button
+            type="button"
+            onClick={() => go(1)}
+            aria-label="Next leader"
+            className="grid h-8 w-8 place-items-center border border-[#D9A43B]/40 text-[#D9A43B] transition-colors hover:bg-[#D9A43B] hover:text-[#0B0905] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D9A43B] motion-reduce:transition-none"
+          >
+            <ChevronRight className="h-4 w-4" aria-hidden />
+          </button>
+        </div>
+      </div>
+    </motion.figure>
+  );
+}
