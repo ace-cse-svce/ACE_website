@@ -26,7 +26,7 @@ export const EVENT = {
 export const STATS = [
   { n: "2", title: "Members / Team", text: "Work as a pair to analyse, plan and pitch." },
   { n: "25", title: "Teams Max", text: "Limited slots. Register early to get in." },
-  { n: "0", title: "AI / Internet", text: "Only your creativity, logic and teamwork." },
+  { n: "3", title: "Hours", text: "From surprise problem to final pitch in one morning." },
   { n: "1", title: "Surprise Problem", text: "Revealed only when the event begins." },
 ];
 
