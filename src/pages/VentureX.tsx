@@ -15,6 +15,7 @@ import Faq from "@/components/venturex/Faq";
 import Closing from "@/components/venturex/Closing";
 import VentureXFooter from "@/components/venturex/VentureXFooter";
 import FloatingCta from "@/components/venturex/FloatingCta";
+import NegativeCursor from "@/components/venturex/NegativeCursor";
 
 const PAUSE_KEY = "venturex-motion-paused";
 
@@ -105,6 +106,7 @@ export default function VentureX() {
       </div>
 
       <FloatingCta />
+      <NegativeCursor />
     </MotionConfig>
   );
 }
