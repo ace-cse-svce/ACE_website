@@ -9,4 +9,15 @@ export interface FlagshipEvent {
   image: string;
 }
 
-export const flagshipEvents: FlagshipEvent[] = [];
+export const flagshipEvents: FlagshipEvent[] = [
+  {
+    id: "01",
+    title: "VentureX",
+    type: "Competition",
+    year: "2026",
+    desc: "Think. Strategize. Innovate. Pitch. A surprise business problem, no AI, no internet.",
+    link: "/events/venturex",
+    gradient: "from-amber-400 to-yellow-300",
+    image: "/venturex-poster.jpg",
+  },
+];

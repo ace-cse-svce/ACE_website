@@ -14,7 +14,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeRect, setActiveRect] = useState({ left: 0, width: 0 });
   const navRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const isDarkThemeRoute = location.pathname.startsWith("/events/master-before-you-compete") || location.pathname.startsWith("/events/prompt-forge");
+  const isDarkThemeRoute = location.pathname.startsWith("/events/master-before-you-compete") || location.pathname.startsWith("/events/prompt-forge") || location.pathname.startsWith("/events/venturex");
 
   const isManualClick = useRef(false);
 

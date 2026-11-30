@@ -15,6 +15,7 @@ import Join from "./pages/Join";
 import NotFound from "./pages/NotFound";
 import MasterBeforeYouCompete from "./pages/events/MasterBeforeYouCompete";
 import RegisterMasterBeforeYouCompete from "./pages/events/RegisterMasterBeforeYouCompete";
+import VentureX from "./pages/VentureX";
 import Navbar from "./components/Navbar";
 import RecruitmentBanner from "./components/RecruitmentBanner";
 import Footer from "./components/Footer";
@@ -47,6 +48,7 @@ const App = () => (
                 <Route path="/events" element={<Events />} />
                 <Route path="/events/master-before-you-compete" element={<MasterBeforeYouCompete />} />
                 <Route path="/events/master-before-you-compete/register" element={<RegisterMasterBeforeYouCompete />} />
+                <Route path="/events/venturex" element={<VentureX />} />
                 <Route path="/events/interrupt/:year" element={<InterruptHub />} />
                 <Route path="/events/completed/:slug" element={<CompletedEventDetail />} />
                 <Route path="/gallery" element={<Gallery />} />

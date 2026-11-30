@@ -1,0 +1,124 @@
+import type { ReactNode } from "react";
+import { motion } from "framer-motion";
+import { DISPLAY, GOLD, MONO } from "./styles";
+
+/* ---------- reveal on scroll ---------- */
+export const Reveal = ({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) => (
+  <motion.div
+    className={className}
+    initial={{ opacity: 0, y: 28 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.2 }}
+    transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+  >
+    {children}
+  </motion.div>
+);
+
+/* ---------- [■ TAG] ---------- */
+export const Tag = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
+  <span className={`inline-flex items-center gap-2 border border-[#D9A43B]/40 px-2.5 py-1 text-[0.65rem] text-[#D9A43B] ${MONO} ${className}`}>
+    <span className="h-1.5 w-1.5 bg-[#D9A43B]" />
+    {children}
+  </span>
+);
+
+/* ---------- giant two-tone section title ---------- */
+export const Title = ({ tag, white, gold, center, className = "" }: { tag: string; white: string; gold: string; center?: boolean; className?: string }) => (
+  <Reveal className={`${center ? "text-center" : ""} ${className}`}>
+    <Tag>{tag}</Tag>
+    <h2 className={`${DISPLAY} mt-5 text-[clamp(3rem,9vw,7.5rem)] leading-[0.88]`}>
+      {white} <span className={GOLD}>{gold}</span>
+    </h2>
+  </Reveal>
+);
+
+/* ---------- corner brackets ---------- */
+export const Brackets = ({ size = 14, className = "" }: { size?: number; className?: string }) => {
+  const s = { width: size, height: size };
+  const c = "pointer-events-none absolute border-[#D9A43B]";
+  return (
+    <span aria-hidden className={className}>
+      <span style={s} className={`${c} -left-px -top-px border-l-2 border-t-2`} />
+      <span style={s} className={`${c} -right-px -top-px border-r-2 border-t-2`} />
+      <span style={s} className={`${c} -bottom-px -left-px border-b-2 border-l-2`} />
+      <span style={s} className={`${c} -bottom-px -right-px border-b-2 border-r-2`} />
+    </span>
+  );
+};
+
+/* ---------- crosshair + rays ---------- */
+const RAY_ANGLES = [-152, -128, -100, -64, -38, -14, 22, 48, 78, 112, 140, 168];
+export const Rays = ({ className = "" }: { className?: string }) => (
+  <svg aria-hidden className={`pointer-events-none absolute inset-0 h-full w-full ${className}`} preserveAspectRatio="none">
+    <line x1="50%" y1="0" x2="50%" y2="100%" stroke="rgba(217,164,59,.14)" />
+    <line x1="0" y1="50%" x2="100%" y2="50%" stroke="rgba(217,164,59,.14)" />
+    {RAY_ANGLES.map((a, i) => {
+      const r = 30 + (i % 3) * 9;
+      const x = 50 + Math.cos((a * Math.PI) / 180) * r;
+      const y = 50 + Math.sin((a * Math.PI) / 180) * r * 1.3;
+      return (
+        <g key={a}>
+          <line x1="50%" y1="50%" x2={`${x}%`} y2={`${y}%`} stroke="rgba(217,164,59,.18)" />
+          <circle cx={`${x}%`} cy={`${y}%`} r="2" fill="rgba(242,198,109,.5)" />
+        </g>
+      );
+    })}
+  </svg>
+);
+
+/* ---------- CSS-3D glass cube ---------- */
+export const GlassCube = ({ size = 90, className = "" }: { size?: number; className?: string }) => {
+  const half = size / 2;
+  const faces = [
+    `rotateY(0deg) translateZ(${half}px)`,
+    `rotateY(90deg) translateZ(${half}px)`,
+    `rotateY(180deg) translateZ(${half}px)`,
+    `rotateY(-90deg) translateZ(${half}px)`,
+    `rotateX(90deg) translateZ(${half}px)`,
+    `rotateX(-90deg) translateZ(${half}px)`,
+  ];
+  return (
+    <div className={`relative ${className}`} style={{ width: size, height: size, perspective: size * 6 }}>
+      <div aria-hidden className="absolute -inset-[120%] rounded-full bg-[radial-gradient(circle,rgba(242,198,109,.28),transparent_60%)] blur-xl" />
+      <motion.div
+        className="relative h-full w-full"
+        style={{ transformStyle: "preserve-3d" }}
+        initial={{ rotateX: -24, rotateY: 30 }}
+        animate={{ rotateY: [30, 390] }}
+        transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
+      >
+        {faces.map((t, i) => (
+          <div
+            key={t}
+            className="absolute inset-0 grid place-items-center border border-[#F2C66D]/50 bg-gradient-to-br from-[#F2C66D]/20 via-[#D9A43B]/5 to-transparent"
+            style={{ transform: t, backfaceVisibility: "visible" }}
+          >
+            {i < 4 && <span className={`${DISPLAY} text-[#F2C66D]/80`} style={{ fontSize: size * 0.45 }}>X</span>}
+          </div>
+        ))}
+      </motion.div>
+    </div>
+  );
+};
+
+/* ---------- infinite marquee ---------- */
+export const Marquee = ({ items, reverse, className = "" }: { items: string[]; reverse?: boolean; className?: string }) => {
+  const row = [...items, ...items, ...items];
+  return (
+    <div className={`flex overflow-hidden whitespace-nowrap ${className}`}>
+      <motion.div
+        className="flex shrink-0"
+        animate={{ x: reverse ? ["-50%", "0%"] : ["0%", "-50%"] }}
+        transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+      >
+        {[...row, ...row].map((w, i) => (
+          <span key={i} className={`${DISPLAY} flex items-center px-5 text-[clamp(1.4rem,3vw,2.4rem)]`}>
+            {w}
+            <span className="ml-10 text-[0.6em]">✱</span>
+          </span>
+        ))}
+      </motion.div>
+    </div>
+  );
+};
