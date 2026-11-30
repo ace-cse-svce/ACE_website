@@ -6,15 +6,15 @@ import RegisterForm from "./RegisterForm";
 /** #register – title + notes on the left, the form in a bracketed box on the right. */
 export default function RegisterSection() {
   return (
-    <section id="register" className="scroll-mt-20 border-y border-[#D9A43B]/15 bg-[#120E07] py-24 md:py-32">
-      <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-[.9fr_1.1fr]">
+    <section id="register" className="scroll-mt-20 border-y border-[#D9A43B]/15 bg-[#0A0A0A] py-24 md:py-32">
+      <div className="mx-auto grid max-w-[100rem] gap-14 px-5 lg:px-10 lg:grid-cols-[.9fr_1.1fr]">
         <div>
           <Title tag="Limited slots" white="Register" gold="your team." />
           <Reveal>
-            <p className="mt-6 max-w-md text-[#B9AE9C]">
+            <p className="mt-6 max-w-md text-[#A3A3A3]">
               Only {EVENT.maxTeams} teams can take part. Grab your teammate and lock in your slot before it fills up.
             </p>
-            <ul className={`mt-8 space-y-2 text-[0.65rem] text-[#B9AE9C] ${MONO}`}>
+            <ul className={`mt-8 space-y-2 text-[0.65rem] text-[#A3A3A3] ${MONO}`}>
               <li>
                 <span className="text-[#D9A43B]">→</span> Team of exactly {EVENT.teamSize}
               </li>
@@ -29,7 +29,7 @@ export default function RegisterSection() {
         </div>
 
         <Reveal>
-          <div className="relative border border-[#D9A43B]/25 bg-[#0B0905] p-6 sm:p-10">
+          <div className="relative border border-[#D9A43B]/25 bg-[#000000] p-6 sm:p-10">
             <Brackets size={18} />
             <RegisterForm />
           </div>

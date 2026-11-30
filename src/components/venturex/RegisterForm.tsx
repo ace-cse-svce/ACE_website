@@ -73,7 +73,7 @@ async function callScript(init?: RequestInit): Promise<ScriptResponse> {
 
 /* ---------- field ---------- */
 const inputCls =
-  "w-full border-0 border-b border-[#D9A43B]/30 bg-transparent px-0 py-2.5 text-base text-[#F4EBDD] placeholder:text-[#B9AE9C]/40 outline-none transition-colors focus:border-[#F2C66D] aria-[invalid=true]:border-[#F3B4A0] disabled:opacity-50";
+  "w-full border-0 border-b border-[#D9A43B]/30 bg-transparent px-0 py-2.5 text-base text-[#FFFFFF] placeholder:text-[#A3A3A3]/40 outline-none transition-colors focus:border-[#FFC72C] aria-[invalid=true]:border-[#FFC72C] disabled:opacity-50";
 
 type FieldProps = {
   name: Exclude<keyof FormValues, "website">;
@@ -106,7 +106,7 @@ function Field({ name, label, type = "text", placeholder, autoComplete, register
         {...register(name)}
       />
       {err && (
-        <p id={`${id}-err`} role="alert" className="mt-1.5 text-xs text-[#F3B4A0]">
+        <p id={`${id}-err`} role="alert" className="mt-1.5 text-xs text-[#FFC72C]">
           {err}
         </p>
       )}
@@ -118,17 +118,17 @@ function Field({ name, label, type = "text", placeholder, autoComplete, register
 function SuccessCard({ done, onReset }: { done: Done; onReset: () => void }) {
   return (
     <div role="status" className="flex flex-col items-start gap-5 py-6">
-      <CheckCircle2 aria-hidden className="h-10 w-10 text-[#F2C66D]" />
+      <CheckCircle2 aria-hidden className="h-10 w-10 text-[#FFC72C]" />
       <p className={`text-[0.65rem] text-[#D9A43B] ${MONO}`}>Registration confirmed</p>
       <h3 className={`${DISPLAY} text-4xl leading-none sm:text-5xl`}>
         {done.teamName}
         {done.slot ? <span className="text-[#D9A43B]"> · #{pad(done.slot)}</span> : null}
       </h3>
-      <p className="max-w-md text-[#B9AE9C]">
-        You're in. See you on <span className="text-[#F4EBDD]">{EVENT.dateLabel}</span> at{" "}
-        <span className="text-[#F4EBDD]">{EVENT.venue}</span>. Bring your laptop with offline presentation software and a charger.
+      <p className="max-w-md text-[#A3A3A3]">
+        You're in. See you on <span className="text-[#FFFFFF]">{EVENT.dateLabel}</span> at{" "}
+        <span className="text-[#FFFFFF]">{EVENT.venue}</span>. Bring your laptop with offline presentation software and a charger.
       </p>
-      <button type="button" onClick={onReset} className={`text-[0.65rem] text-[#B9AE9C] underline underline-offset-4 hover:text-[#D9A43B] ${MONO}`}>
+      <button type="button" onClick={onReset} className={`text-[0.65rem] text-[#A3A3A3] underline underline-offset-4 hover:text-[#D9A43B] ${MONO}`}>
         Register another team
       </button>
     </div>
@@ -223,19 +223,19 @@ export default function RegisterForm() {
     <form onSubmit={handleSubmit((v) => submit.mutate(v))} className="space-y-8" noValidate aria-busy={submit.isPending}>
       {/* slots / status line */}
       <div className={`flex items-center gap-3 text-[0.7rem] ${MONO}`} aria-live="polite">
-        {closed || full || notConnected ? <Lock aria-hidden className="h-4 w-4 text-[#F3B4A0]" /> : <Users aria-hidden className="h-4 w-4 text-[#D9A43B]" />}
+        {closed || full || notConnected ? <Lock aria-hidden className="h-4 w-4 text-[#FFC72C]" /> : <Users aria-hidden className="h-4 w-4 text-[#D9A43B]" />}
         {closed ? (
-          <span className="text-[#F3B4A0]">Registrations are closed</span>
+          <span className="text-[#FFC72C]">Registrations are closed</span>
         ) : notConnected ? (
-          <span className="text-[#F3B4A0]">Registration opens soon</span>
+          <span className="text-[#FFC72C]">Registration opens soon</span>
         ) : full ? (
-          <span className="text-[#F3B4A0]">All {max} slots are taken</span>
+          <span className="text-[#FFC72C]">All {max} slots are taken</span>
         ) : left != null ? (
-          <span className="text-[#B9AE9C]">
-            <b className="text-[#F2C66D]">{left}</b> of {max} team slots left
+          <span className="text-[#A3A3A3]">
+            <b className="text-[#FFC72C]">{left}</b> of {max} team slots left
           </span>
         ) : (
-          <span className="text-[#B9AE9C]">Only {max} team slots</span>
+          <span className="text-[#A3A3A3]">Only {max} team slots</span>
         )}
       </div>
 
@@ -243,7 +243,7 @@ export default function RegisterForm() {
 
       {([1, 2] as const).map((n) => (
         <fieldset key={n} className="border-t border-[#D9A43B]/20 pt-5">
-          <legend className={`pr-3 text-[0.7rem] text-[#F4EBDD] ${MONO}`}>
+          <legend className={`pr-3 text-[0.7rem] text-[#FFFFFF] ${MONO}`}>
             ←{pad(n)} Member {n}
           </legend>
           <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">

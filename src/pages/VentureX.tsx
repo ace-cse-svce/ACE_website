@@ -78,7 +78,7 @@ export default function VentureX() {
 
       <Preloader onDone={() => setReady(true)} />
 
-      <div className="relative min-h-screen overflow-x-clip bg-[#0B0905] font-['Inter',system-ui,sans-serif] text-[#F4EBDD] selection:bg-[#D9A43B] selection:text-[#0B0905]">
+      <div className="relative min-h-screen overflow-x-clip bg-[#000000] font-['Inter',system-ui,sans-serif] text-[#FFFFFF] selection:bg-[#D9A43B] selection:text-[#000000]">
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-30" style={speckles} />
 
         <div className="relative">
@@ -96,7 +96,7 @@ export default function VentureX() {
         </div>
 
         {grid && (
-          <div aria-hidden className="pointer-events-none fixed inset-0 z-[90] mx-auto grid max-w-7xl grid-cols-12 gap-4 px-5">
+          <div aria-hidden className="pointer-events-none fixed inset-0 z-[90] mx-auto grid max-w-[100rem] grid-cols-12 gap-4 px-5 lg:px-10">
             {Array.from({ length: 12 }).map((_, i) => (
               <span key={i} className="bg-[#D9A43B]/10" />
             ))}

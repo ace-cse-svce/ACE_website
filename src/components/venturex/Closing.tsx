@@ -11,7 +11,7 @@ export default function Closing() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-20 overflow-hidden bg-[linear-gradient(180deg,#0B0905_0%,#1F1607_60%,#4A330B_100%)] py-28 md:py-36"
+      className="relative scroll-mt-20 overflow-hidden bg-[linear-gradient(180deg,#000000_0%,#0A0A0A_60%,#3D2C00_100%)] py-28 md:py-36"
     >
       <Rays className="opacity-70" />
 
@@ -45,7 +45,7 @@ export default function Closing() {
                   <div>
                     <p className={`text-[0.6rem] text-[#D9A43B] ${MONO}`}>{p.role}</p>
                     <p className={`${DISPLAY} mt-1 text-2xl`}>{p.name}</p>
-                    <p className="mt-1 font-['JetBrains_Mono',ui-monospace,monospace] text-xs text-[#B9AE9C]">
+                    <p className="mt-1 font-['JetBrains_Mono',ui-monospace,monospace] text-xs text-[#A3A3A3]">
                       {real ? p.phone : "Number coming soon"}
                     </p>
                   </div>
@@ -53,7 +53,7 @@ export default function Closing() {
                 </>
               );
               const cls =
-                "group relative flex items-center justify-between border border-[#D9A43B]/25 bg-[#0B0905]/60 p-5 text-left backdrop-blur transition hover:border-[#D9A43B] motion-reduce:transition-none";
+                "group relative flex items-center justify-between border border-[#D9A43B]/25 bg-[#000000]/60 p-5 text-left backdrop-blur transition hover:border-[#D9A43B] motion-reduce:transition-none";
               return (
                 <Reveal key={p.name}>
                   {real ? (

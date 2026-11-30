@@ -15,8 +15,8 @@ export const EVENT = {
   // EDIT: set the real start time once fixed (IST). Drives the countdown.
   startsAt: new Date("2026-12-03T09:00:00+05:30"),
   dateLabel: "3 December 2026",
-  timeLabel: "To be announced", // EDIT
-  venue: "AT Hall & Lab 1",
+  timeLabel: "9 AM – 12 PM",
+  venue: "AT-Hall & CSLAB 01",
   teamSize: 2,
   maxTeams: 25,
   organiser: "Association of Computer Engineers · Department of CSE",

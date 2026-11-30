@@ -54,13 +54,13 @@ export default function FloatingCta() {
           className="pointer-events-none fixed inset-x-0 bottom-5 z-40 flex justify-center px-4"
         >
           <div
-            className={`pointer-events-auto flex items-stretch border border-[#D9A43B]/50 bg-[#0B0905]/90 text-[0.68rem] shadow-[0_12px_40px_rgba(0,0,0,.6)] backdrop-blur ${MONO}`}
+            className={`pointer-events-auto flex items-stretch border border-[#D9A43B]/50 bg-[#000000]/90 text-[0.68rem] shadow-[0_12px_40px_rgba(0,0,0,.6)] backdrop-blur ${MONO}`}
           >
-            <span className="flex items-center gap-2 px-4 tabular-nums text-[#F4EBDD]" aria-label="Time left until VentureX">
+            <span className="flex items-center gap-2 px-4 tabular-nums text-[#FFFFFF]" aria-label="Time left until VentureX">
               <Timer aria-hidden className="h-3.5 w-3.5 text-[#D9A43B]" />
               {pad(t.days)}d {pad(t.hours)}h {pad(t.mins)}m
             </span>
-            <a href="#register" className="flex items-center gap-2 bg-[#D9A43B] px-4 py-3 font-bold text-[#0B0905] transition-colors hover:bg-[#F2C66D]">
+            <a href="#register" className="flex items-center gap-2 bg-[#D9A43B] px-4 py-3 font-bold text-[#000000] transition-colors hover:bg-[#FFC72C]">
               Register <ArrowRight aria-hidden className="h-3.5 w-3.5" />
             </a>
           </div>

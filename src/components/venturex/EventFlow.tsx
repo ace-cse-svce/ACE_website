@@ -96,7 +96,7 @@ export default function EventFlow() {
           >
             From check-in
             <br />
-            <span className="bg-gradient-to-b from-[#F2C66D] to-[#B8862A] bg-clip-text text-transparent">to winning pitch</span>
+            <span className="bg-gradient-to-b from-[#FFC72C] to-[#B8862A] bg-clip-text text-transparent">to winning pitch</span>
           </motion.h2>
         </motion.div>
 
@@ -107,7 +107,7 @@ export default function EventFlow() {
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
                 key={active}
-                className={`${DISPLAY} absolute inset-0 bg-gradient-to-b from-[#F2C66D] to-[#8A6418] bg-clip-text leading-none text-transparent`}
+                className={`${DISPLAY} absolute inset-0 bg-gradient-to-b from-[#FFC72C] to-[#8A6418] bg-clip-text leading-none text-transparent`}
                 style={{ fontSize: NUM_FS }}
                 initial={{ y: "60%", opacity: 0, ...blur(8) }}
                 animate={{ y: "0%", opacity: 1, ...blur(0) }}
@@ -130,13 +130,13 @@ export default function EventFlow() {
               className="flex flex-col items-center"
             >
               <span className="mb-1 h-5 w-px bg-[#D9A43B]" />
-              <span className={`border border-[#D9A43B] px-4 py-1.5 text-sm text-[#F4EBDD] sm:text-base ${MONO}`}>{step.title}</span>
-              <p className="mt-4 max-w-md text-lg text-[#B9AE9C] sm:text-xl">{step.text}</p>
+              <span className={`border border-[#D9A43B] px-4 py-1.5 text-sm text-[#FFFFFF] sm:text-base ${MONO}`}>{step.title}</span>
+              <p className="mt-4 max-w-md text-lg text-[#A3A3A3] sm:text-xl">{step.text}</p>
             </motion.div>
           </AnimatePresence>
 
           {/* scroll hint */}
-          <p className={`mt-6 flex items-center gap-2 text-[0.7rem] text-[#B9AE9C]/80 ${MONO}`}>
+          <p className={`mt-6 flex items-center gap-2 text-[0.7rem] text-[#A3A3A3]/80 ${MONO}`}>
             {active === N - 1 ? "Keep scrolling" : "Scroll down"}
             <motion.span animate={{ y: [0, 4, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}>
               <ArrowDown className="h-3.5 w-3.5 text-[#D9A43B]" />
@@ -152,12 +152,12 @@ export default function EventFlow() {
               <div key={s.title} className="absolute top-0 -translate-x-1/2" style={{ left: `${XS[i]}%` }}>
                 <span
                   className={`block h-2.5 w-2.5 -translate-y-1/2 rotate-45 border transition-colors duration-300 motion-reduce:transition-none ${
-                    i <= active ? "border-[#D9A43B] bg-[#D9A43B]" : "border-[#D9A43B]/50 bg-[#0B0905]"
+                    i <= active ? "border-[#D9A43B] bg-[#D9A43B]" : "border-[#D9A43B]/50 bg-[#000000]"
                   }`}
                 />
                 <span
                   className={`absolute left-1/2 top-3 -translate-x-1/2 whitespace-nowrap text-[0.7rem] transition-colors duration-300 motion-reduce:transition-none ${MONO} ${
-                    i === active ? "text-[#F2C66D]" : "text-[#B9AE9C]/60"
+                    i === active ? "text-[#FFC72C]" : "text-[#A3A3A3]/60"
                   }`}
                 >
                   {pad(i + 1)}
@@ -168,7 +168,7 @@ export default function EventFlow() {
             {/* moving dot */}
             <motion.span
               style={{ left: dotLeft }}
-              className="absolute top-0 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#F2C66D] shadow-[0_0_18px_4px_rgba(242,198,109,.55)]"
+              className="absolute top-0 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#FFC72C] shadow-[0_0_18px_4px_rgba(255,199,44,.55)]"
             />
           </div>
         </motion.div>

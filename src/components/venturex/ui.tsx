@@ -61,7 +61,7 @@ export const Rays = ({ className = "" }: { className?: string }) => (
       return (
         <g key={a}>
           <line x1="50%" y1="50%" x2={`${x}%`} y2={`${y}%`} stroke="rgba(217,164,59,.18)" />
-          <circle cx={`${x}%`} cy={`${y}%`} r="2" fill="rgba(242,198,109,.5)" />
+          <circle cx={`${x}%`} cy={`${y}%`} r="2" fill="rgba(255,199,44,.5)" />
         </g>
       );
     })}
@@ -83,7 +83,7 @@ export const GlassCube = ({ size = 90, className = "" }: { size?: number; classN
   const reduced = useReducedMotionConfig();
   return (
     <div className={`relative ${className}`} style={{ width: size, height: size, perspective: size * 6 }}>
-      <div aria-hidden className="absolute -inset-[120%] rounded-full bg-[radial-gradient(circle,rgba(242,198,109,.28),transparent_60%)] blur-xl" />
+      <div aria-hidden className="absolute -inset-[120%] rounded-full bg-[radial-gradient(circle,rgba(255,199,44,.28),transparent_60%)] blur-xl" />
       <motion.div
         key={String(reduced)}
         className="relative h-full w-full"
@@ -95,10 +95,10 @@ export const GlassCube = ({ size = 90, className = "" }: { size?: number; classN
         {faces.map((t, i) => (
           <div
             key={t}
-            className="absolute inset-0 grid place-items-center border border-[#F2C66D]/50 bg-gradient-to-br from-[#F2C66D]/20 via-[#D9A43B]/5 to-transparent"
+            className="absolute inset-0 grid place-items-center border border-[#FFC72C]/50 bg-gradient-to-br from-[#FFC72C]/20 via-[#D9A43B]/5 to-transparent"
             style={{ transform: t, backfaceVisibility: "visible" }}
           >
-            {i < 4 && <span className={`${DISPLAY} text-[#F2C66D]/80`} style={{ fontSize: size * 0.45 }}>X</span>}
+            {i < 4 && <span className={`${DISPLAY} text-[#FFC72C]/80`} style={{ fontSize: size * 0.45 }}>X</span>}
           </div>
         ))}
       </motion.div>

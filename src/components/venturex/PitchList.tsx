@@ -12,11 +12,11 @@ import { pad } from "./useCountdown";
 export default function PitchList() {
   return (
     <section id="pitch" className="scroll-mt-20 py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-5">
+      <div className="mx-auto max-w-[100rem] px-5 lg:px-10">
         <div className="grid items-end gap-6 lg:grid-cols-2">
           <Title tag="Your deck must answer" white="What to" gold="pitch." />
           <Reveal>
-            <p className={`text-[0.7rem] text-[#B9AE9C] lg:text-right ${MONO}`}>
+            <p className={`text-[0.7rem] text-[#A3A3A3] lg:text-right ${MONO}`}>
               {PITCH_POINTS.length} questions · cover all of them
             </p>
           </Reveal>
@@ -39,22 +39,22 @@ export default function PitchList() {
               />
 
               <div className="relative grid grid-cols-[2.25rem_1fr_auto] items-center gap-x-4 gap-y-1 py-5 sm:grid-cols-[4rem_1.1fr_1fr_auto] sm:py-6">
-                <span className={`text-xs text-[#B9AE9C] transition-colors group-hover:text-[#0B0905] ${MONO}`}>
+                <span className={`text-xs text-[#A3A3A3] transition-colors group-hover:text-[#000000] ${MONO}`}>
                   {pad(i + 1)}
                 </span>
 
                 <h3
-                  className={`${DISPLAY} text-[clamp(1.5rem,4vw,3rem)] leading-none transition-colors group-hover:text-[#0B0905]`}
+                  className={`${DISPLAY} text-[clamp(1.5rem,4vw,3rem)] leading-none transition-colors group-hover:text-[#000000]`}
                 >
                   {p.title}
                 </h3>
 
                 <ArrowRight
                   aria-hidden
-                  className="col-start-3 row-span-2 h-6 w-6 text-[#D9A43B] transition group-hover:-rotate-45 group-hover:translate-x-1 group-hover:text-[#0B0905] motion-reduce:transition-none sm:col-start-4 sm:row-span-1"
+                  className="col-start-3 row-span-2 h-6 w-6 text-[#D9A43B] transition group-hover:-rotate-45 group-hover:translate-x-1 group-hover:text-[#000000] motion-reduce:transition-none sm:col-start-4 sm:row-span-1"
                 />
 
-                <p className="col-start-2 text-sm text-[#B9AE9C] transition-colors group-hover:text-[#0B0905] sm:col-start-3 sm:row-start-1">
+                <p className="col-start-2 text-sm text-[#A3A3A3] transition-colors group-hover:text-[#000000] sm:col-start-3 sm:row-start-1">
                   {p.text}
                 </p>
               </div>

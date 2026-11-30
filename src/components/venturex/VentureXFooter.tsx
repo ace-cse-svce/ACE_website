@@ -11,8 +11,8 @@ type Props = { paused: boolean; onTogglePause: () => void };
  */
 export default function VentureXFooter({ paused, onTogglePause }: Props) {
   return (
-    <section id="vx-footer" aria-label="VentureX sign-off" className="overflow-hidden border-t border-[#D9A43B]/15 bg-[#0B0905] pt-10">
-      <div className={`mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 text-[0.62rem] text-[#B9AE9C] ${MONO}`}>
+    <section id="vx-footer" aria-label="VentureX sign-off" className="overflow-hidden border-t border-[#D9A43B]/15 bg-[#000000] pt-10">
+      <div className={`mx-auto flex max-w-[100rem] flex-wrap items-center justify-between gap-4 px-5 lg:px-10 text-[0.62rem] text-[#A3A3A3] ${MONO}`}>
         <span>{EVENT.organiser}</span>
         <span className="hidden md:inline">{EVENT.college}</span>
         <div className="flex gap-2">

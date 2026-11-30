@@ -74,7 +74,7 @@ export default function Preloader({ onDone }: Props) {
           role="status"
           aria-live="polite"
           aria-label={`Loading ${EVENT.name}, ${pct} percent`}
-          className="fixed inset-0 z-[9999] grid place-items-center overflow-hidden bg-[linear-gradient(180deg,#0B0905_0%,#1A1206_55%,#5A3E0C_100%)]"
+          className="fixed inset-0 z-[9999] grid place-items-center overflow-hidden bg-[linear-gradient(180deg,#000000_0%,#1A1206_55%,#5A3E0C_100%)]"
           initial={{ clipPath: "inset(0 0 0% 0)" }}
           exit={{ clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
@@ -86,12 +86,12 @@ export default function Preloader({ onDone }: Props) {
           </motion.div>
 
           {/* corners */}
-          <span className={`absolute left-5 top-5 text-[0.7rem] text-[#F4EBDD]/70 ${MONO}`}>{EVENT.name} · ACE</span>
-          <span className={`absolute right-5 top-5 text-[0.7rem] text-[#F4EBDD]/50 ${MONO}`}>{EVENT.dateLabel}</span>
+          <span className={`absolute left-5 top-5 text-[0.7rem] text-[#FFFFFF]/70 ${MONO}`}>{EVENT.name} · ACE</span>
+          <span className={`absolute right-5 top-5 text-[0.7rem] text-[#FFFFFF]/50 ${MONO}`}>{EVENT.dateLabel}</span>
 
           <span
             aria-hidden
-            className="absolute bottom-4 left-5 font-['JetBrains_Mono',ui-monospace,monospace] text-[clamp(3.5rem,12vw,8rem)] font-light leading-none tabular-nums text-[#F4EBDD]"
+            className="absolute bottom-4 left-5 font-['JetBrains_Mono',ui-monospace,monospace] text-[clamp(3.5rem,12vw,8rem)] font-light leading-none tabular-nums text-[#FFFFFF]"
           >
             {String(pct).padStart(3, "0")}%
           </span>
@@ -99,7 +99,7 @@ export default function Preloader({ onDone }: Props) {
 
           {/* progress hairline */}
           <span aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-[#D9A43B]/20">
-            <span className="block h-full bg-[#F2C66D]" style={{ width: `${pct}%` }} />
+            <span className="block h-full bg-[#FFC72C]" style={{ width: `${pct}%` }} />
           </span>
         </motion.div>
       )}

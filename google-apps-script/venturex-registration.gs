@@ -32,8 +32,8 @@ const CONFIG = {
   // true = email both members a confirmation (uses the club account's Gmail quota)
   SEND_CONFIRMATION: false,
   EVENT_NAME: "VentureX",
-  EVENT_WHEN: "3 December 2026",
-  EVENT_WHERE: "AT Hall & Lab 1",
+  EVENT_WHEN: "3 December 2026, 9 AM – 12 PM",
+  EVENT_WHERE: "AT-Hall & CSLAB 01",
 };
 
 const HEADERS = [
