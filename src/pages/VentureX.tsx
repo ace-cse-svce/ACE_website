@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { MotionConfig } from "framer-motion";
 import poster from "@/assets/venturex/venturex-poster.jpg";
@@ -12,12 +12,55 @@ import PitchList from "@/components/venturex/PitchList";
 import RulesJudging from "@/components/venturex/RulesJudging";
 import Leaders from "@/components/venturex/Leaders";
 import RegisterSection from "@/components/venturex/RegisterSection";
+import Faq from "@/components/venturex/Faq";
+import Closing from "@/components/venturex/Closing";
+import VentureXFooter from "@/components/venturex/VentureXFooter";
+import FloatingCta from "@/components/venturex/FloatingCta";
+
+const PAUSE_KEY = "venturex-motion-paused";
+
+/** Footer "Pause motion" button – remembered on this device. */
+function usePausedMotion() {
+  const [paused, setPaused] = useState(() => {
+    try {
+      return localStorage.getItem(PAUSE_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(PAUSE_KEY, paused ? "1" : "0");
+    } catch {
+      /* ignore */
+    }
+  }, [paused]);
+  return [paused, () => setPaused((p) => !p)] as const;
+}
+
+/** Alt+G toggles a 12-column layout grid (handy while designing, harmless for visitors). */
+function useGridOverlay() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey && e.code === "KeyG") {
+        e.preventDefault();
+        setOn((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+  return on;
+}
 
 export default function VentureX() {
   const [ready, setReady] = useState(false);
+  const [paused, togglePaused] = usePausedMotion();
+  const grid = useGridOverlay();
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={paused ? "always" : "user"}>
       <Helmet>
         <title>VentureX – Startup Pitch Challenge | ACE, SVCE</title>
         <meta
@@ -41,14 +84,29 @@ export default function VentureX() {
 
         <div className="relative">
           <Hero ready={ready} />
+
           <Challenge />
           <EventFlow />
           <PitchList />
           <RulesJudging />
           <Leaders />
+
           <RegisterSection />
+          <Faq />
+          <Closing />
+          <VentureXFooter paused={paused} onTogglePause={togglePaused} />
         </div>
+
+        {grid && (
+          <div aria-hidden className="pointer-events-none fixed inset-0 z-[90] mx-auto grid max-w-7xl grid-cols-12 gap-4 px-5">
+            {Array.from({ length: 12 }).map((_, i) => (
+              <span key={i} className="bg-[#D9A43B]/10" />
+            ))}
+          </div>
+        )}
       </div>
+
+      <FloatingCta />
     </MotionConfig>
   );
 }

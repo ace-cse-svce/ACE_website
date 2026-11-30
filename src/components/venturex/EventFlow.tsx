@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotionConfig, useScroll } from "framer-motion";
 import { FLOW } from "./data";
 import { DISPLAY, MONO } from "./styles";
 import { Tag } from "./ui";
@@ -22,7 +22,7 @@ export default function EventFlow() {
 
   const step = FLOW[active];
   // MotionConfig "user" only skips transforms; filter would still animate, so drop the blur explicitly
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionConfig(); // respects OS setting AND the footer "Pause motion" button
   const blur = (px: number) => (reduced ? {} : { filter: `blur(${px}px)` });
 
   return (

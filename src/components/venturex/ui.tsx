@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotionConfig } from "framer-motion";
 import { DISPLAY, GOLD, MONO } from "./styles";
 
 /* ---------- reveal on scroll ---------- */
@@ -79,10 +79,13 @@ export const GlassCube = ({ size = 90, className = "" }: { size?: number; classN
     `rotateX(90deg) translateZ(${half}px)`,
     `rotateX(-90deg) translateZ(${half}px)`,
   ];
+  // Framer applies reducedMotion only when an animation starts → remount the loop when "Pause motion" flips
+  const reduced = useReducedMotionConfig();
   return (
     <div className={`relative ${className}`} style={{ width: size, height: size, perspective: size * 6 }}>
       <div aria-hidden className="absolute -inset-[120%] rounded-full bg-[radial-gradient(circle,rgba(242,198,109,.28),transparent_60%)] blur-xl" />
       <motion.div
+        key={String(reduced)}
         className="relative h-full w-full"
         style={{ transformStyle: "preserve-3d" }}
         initial={{ rotateX: -24, rotateY: 30 }}
@@ -106,9 +109,11 @@ export const GlassCube = ({ size = 90, className = "" }: { size?: number; classN
 /* ---------- infinite marquee ---------- */
 export const Marquee = ({ items, reverse, className = "" }: { items: string[]; reverse?: boolean; className?: string }) => {
   const row = [...items, ...items, ...items];
+  const reduced = useReducedMotionConfig(); // see GlassCube
   return (
     <div className={`flex overflow-hidden whitespace-nowrap ${className}`}>
       <motion.div
+        key={String(reduced)}
         className="flex shrink-0"
         animate={{ x: reverse ? ["-50%", "0%"] : ["0%", "-50%"] }}
         transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
