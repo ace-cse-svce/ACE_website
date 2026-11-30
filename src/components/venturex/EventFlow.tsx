@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -27,11 +27,13 @@ const XS = FLOW.map((_, i) => (i / (N - 1)) * 100);
  * Sizes follow the screen so the panel is filled on phones and never overflows on short laptops.
  * HEAD_FS: headline font size. After the intro it is scaled to 0.55 → 2 lines take ≈ 1.05 × HEAD_FS.
  * BODY_TOP: just under the shrunk headline (2rem padding + tag + gap = 4.75rem).
- * NUM_FS: giant number gets what is left after the headline, the step text (~12rem) and the track (~8.5rem).
+ * NUM_FS: giant number gets what is left after the headline, the step text (~12rem) and the track (~8.5rem);
+ *   34vw keeps it medium-sized on phones (wider screens hit the 15rem cap first, so they are unchanged);
+ *   100svh - 33rem keeps it from pushing the step text into the headline on short phones (iPhone SE).
  */
 const HEAD_FS = "clamp(1.9rem, min(6vw, 10svh), 4.8rem)";
 const BODY_TOP = `calc(4.75rem + 1.05 * ${HEAD_FS})`;
-const NUM_FS = `clamp(5rem, min(48vw, calc(100svh - 30.25rem - 1.05 * ${HEAD_FS})), 15rem)`;
+const NUM_FS = `clamp(3.5rem, min(34vw, calc(100svh - 30.25rem - 1.05 * ${HEAD_FS}), calc(100svh - 33rem)), 15rem)`;
 
 /**
  * busybox-style pinned process.
@@ -62,6 +64,7 @@ export default function EventFlow() {
   const fill = useTransform(x, [0, 100], [0, 1]);
 
   const step = FLOW[active];
+  const gradId = `vx-num-${useId().replace(/:/g, "")}`; // no ":" so url(#id) resolves everywhere
 
   return (
     <section ref={ref} id="flow" aria-labelledby="flow-title" className="relative scroll-mt-20" style={{ height: `${N * 80 + 50}vh` }}>
@@ -105,18 +108,34 @@ export default function EventFlow() {
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
                 key={active}
-                className={`${DISPLAY} absolute inset-x-0 bg-gradient-to-b from-[#FFC72C] to-[#8A6418] bg-clip-text px-[0.12em] text-transparent will-change-transform`}
-                // The gradient is only painted inside this box (bg-clip: text). A 1em-tall box clipped the bottom of the
-                // digits on some devices/fonts, so the box is taller (line-height 1.4) and shifted up by the extra
-                // 0.2em: the digits sit exactly where they did, with room to spare above and below.
-                style={{ fontSize: NUM_FS, lineHeight: 1.4, top: "-0.2em" }}
+                className="absolute inset-0 will-change-transform"
                 // transform + opacity only (GPU); a blur filter on this huge gradient text made it stutter
                 initial={{ y: "35%", opacity: 0 }}
                 animate={{ y: "0%", opacity: 1 }}
                 exit={{ y: "-35%", opacity: 0 }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               >
-                {pad(active + 1)}
+                {/* SVG text: the baseline sits at an exact point (86% of the box), so the digits fill the box the same way
+                    on every device. As HTML text its position depended on each phone's font metrics, which either
+                    clipped the bottom or let it overlap the step label. Digits are ~0.7em tall → 16%..86%. */}
+                <svg aria-hidden className="h-full w-full overflow-visible">
+                  <defs>
+                    <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#FFC72C" />
+                      <stop offset="100%" stopColor="#8A6418" />
+                    </linearGradient>
+                  </defs>
+                  <text
+                    x="50%"
+                    y="86%"
+                    textAnchor="middle"
+                    fill={`url(#${gradId})`}
+                    className={DISPLAY}
+                    style={{ fontSize: NUM_FS }}
+                  >
+                    {pad(active + 1)}
+                  </text>
+                </svg>
               </motion.span>
             </AnimatePresence>
           </div>
@@ -133,12 +152,12 @@ export default function EventFlow() {
             >
               <span className="mb-1 h-5 w-px bg-[#D9A43B]" />
               <span className={`border border-[#D9A43B] px-4 py-1.5 text-sm text-[#FFFFFF] sm:text-base ${MONO}`}>{step.title}</span>
-              <p className="mt-4 max-w-md text-lg text-[#A3A3A3] sm:text-xl">{step.text}</p>
+              <p className="mt-3 max-w-md text-base text-[#A3A3A3] sm:mt-4 sm:text-xl">{step.text}</p>
             </motion.div>
           </AnimatePresence>
 
           {/* scroll hint */}
-          <p className={`mt-6 flex items-center gap-2 text-[0.7rem] text-[#A3A3A3]/80 ${MONO}`}>
+          <p className={`mt-6 flex items-center gap-2 text-[0.7rem] text-[#A3A3A3]/80 [@media(max-height:720px)]:hidden ${MONO}`}>
             {active === N - 1 ? "Keep scrolling" : "Scroll down"}
             <motion.span animate={{ y: [0, 4, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}>
               <ArrowDown className="h-3.5 w-3.5 text-[#D9A43B]" />
