@@ -70,14 +70,14 @@ export default function Hero({ ready }: { ready: boolean }) {
           {...fadeUp(0)}
           src="/ace_logo.png"
           alt="ACE – Association of Computer Engineers, Dept. of CSE, SVCE"
-          width={64}
-          height={64}
-          className="absolute left-4 top-[18px] z-10 h-12 w-12 object-contain sm:top-[22px] sm:h-14 sm:w-14 lg:left-8 lg:top-[18px] lg:h-16 lg:w-16"
+          width={80}
+          height={80}
+          className="absolute inset-x-0 top-[10px] z-10 mx-auto h-16 w-16 object-contain sm:h-20 sm:w-20 lg:left-8 lg:right-auto lg:mx-0"
         />
 
         <div className="relative mx-auto grid max-w-[100rem] gap-12 px-5 lg:px-10 pb-16 pt-10 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[auto_auto] lg:items-center lg:justify-center lg:gap-20 lg:py-4">
-          {/* ---------- LEFT: giant type ---------- */}
-          <div>
+          {/* ---------- LEFT: giant type (centred on phones, left-aligned on desktop) ---------- */}
+          <div className="text-center lg:text-left">
             <h1 className={`${DISPLAY} leading-[0.95]`}>
               <MaskLine i={0} ready={ready} className="text-[clamp(2.6rem,12.5vw,7rem)] lg:text-[clamp(3.5rem,min(8vw,17svh),9.5rem)]">
                 Venture<span className={GOLD}>X</span>
@@ -91,7 +91,7 @@ export default function Hero({ ready }: { ready: boolean }) {
             </h1>
 
             <motion.div {...fadeUp(0.55)}>
-              <p className="mt-8 max-w-xl text-[#A3A3A3] lg:mt-[3svh] xl:max-w-2xl xl:text-lg">
+              <p className="mx-auto mt-8 max-w-xl text-[#A3A3A3] lg:mx-0 lg:mt-[3svh] xl:max-w-2xl xl:text-lg">
                 An unexpected <span className="text-[#FFFFFF]">problem</span>. An innovative{" "}
                 <span className="text-[#FFFFFF]">solution</span>. A winning <span className="text-[#FFFFFF]">pitch</span>. Teams of{" "}
                 {EVENT.teamSize} turn a surprise business problem into a startup and pitch it to the judges, with no AI and no internet.
@@ -111,7 +111,7 @@ export default function Hero({ ready }: { ready: boolean }) {
                 ))}
               </dl>
 
-              <div className="mt-8 flex flex-wrap gap-3 lg:mt-[3svh]">
+              <div className="mt-8 flex flex-wrap justify-center gap-3 lg:mt-[3svh] lg:justify-start">
                 <a href="#register" className={BTN_GOLD}>
                   Register your team <ArrowRight className="h-4 w-4" />
                 </a>
