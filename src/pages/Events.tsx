@@ -11,7 +11,6 @@ import EventTypeBadge from "@/components/EventTypeBadge";
 import YearPager from "@/components/YearPager";
 import Seo from "@/components/Seo";
 import BackgroundGlow from "@/components/BackgroundGlow";
-import MasterBeforeYouCompeteCard from "@/components/events/MasterBeforeYouCompeteCard";
 
 const orderedYears = [...academicYears].reverse();
 
@@ -52,6 +51,7 @@ export default function EventsPage() {
       {/* Global Background Glows */}
       <BackgroundGlow fixed />
 
+      {flagshipEvents.length > 0 && (
       <section className="relative py-24 px-6 max-w-7xl mx-auto z-10 pt-32">
 
         {/* Section Heading */}
@@ -72,17 +72,6 @@ export default function EventsPage() {
 
         {/* Events Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          <MasterBeforeYouCompeteCard
-            title="Prompt Forge"
-            description="Learn Prompt Engineering and compete in an AI Image Recreation Challenge."
-            poster="/Prompt_Forge.jpeg"
-            date="12 August 2026"
-            time="7:00 PM"
-            mode="Online"
-            badge="Completed"
-            href="/events/master-before-you-compete"
-          />
-
           {flagshipEvents.map((event) => (
             <motion.div
               key={event.title}
@@ -150,9 +139,10 @@ export default function EventsPage() {
           ))}
         </div>
       </section>
+      )}
 
       {/* Completed Events Archive */}
-      <section className="relative py-16 px-6 max-w-7xl mx-auto z-10">
+      <section className={`relative py-16 px-6 max-w-7xl mx-auto z-10 ${flagshipEvents.length === 0 ? "pt-32" : ""}`}>
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
