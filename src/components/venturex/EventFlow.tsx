@@ -56,12 +56,10 @@ export default function EventFlow() {
   // dot on the track: per-step coordinates, smoothed with a spring (raw value when motion is reduced)
   const rawX = useTransform(scrollYProgress, STOPS, XS);
   const springX = useSpring(rawX, { stiffness: 140, damping: 24, mass: 0.6 });
-  // MotionConfig "user" only skips transforms; filter would still animate, so drop the blur explicitly
   const reduced = useReducedMotionConfig(); // respects OS setting AND the footer "Pause motion" button
   const x = reduced ? rawX : springX;
-  const dotLeft = useMotionTemplate`${x}%`;
+  const dotX = useMotionTemplate`${x}%`;
   const fill = useTransform(x, [0, 100], [0, 1]);
-  const blur = (px: number) => (reduced ? {} : { filter: `blur(${px}px)` });
 
   const step = FLOW[active];
 
@@ -107,12 +105,13 @@ export default function EventFlow() {
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
                 key={active}
-                className={`${DISPLAY} absolute inset-0 bg-gradient-to-b from-[#FFC72C] to-[#8A6418] bg-clip-text leading-none text-transparent`}
+                className={`${DISPLAY} absolute inset-0 bg-gradient-to-b from-[#FFC72C] to-[#8A6418] bg-clip-text leading-none text-transparent will-change-transform`}
                 style={{ fontSize: NUM_FS }}
-                initial={{ y: "60%", opacity: 0, ...blur(8) }}
-                animate={{ y: "0%", opacity: 1, ...blur(0) }}
-                exit={{ y: "-60%", opacity: 0, ...blur(8) }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                // transform + opacity only (GPU); a blur filter on this huge gradient text made it stutter
+                initial={{ y: "35%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                exit={{ y: "-35%", opacity: 0 }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               >
                 {pad(active + 1)}
               </motion.span>
@@ -123,10 +122,10 @@ export default function EventFlow() {
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.div
               key={step.title}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.3 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-col items-center"
             >
               <span className="mb-1 h-5 w-px bg-[#D9A43B]" />
@@ -166,10 +165,10 @@ export default function EventFlow() {
               </div>
             ))}
             {/* moving dot */}
-            <motion.span
-              style={{ left: dotLeft }}
-              className="absolute top-0 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#FFC72C] shadow-[0_0_18px_4px_rgba(255,199,44,.55)]"
-            />
+            {/* moved with a transform (x = % of the track width), not `left`, so it never triggers layout */}
+            <motion.div style={{ x: dotX }} className="pointer-events-none absolute inset-0 will-change-transform">
+              <span className="absolute left-0 top-0 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#FFC72C] shadow-[0_0_18px_4px_rgba(255,199,44,.55)]" />
+            </motion.div>
           </div>
         </motion.div>
       </div>
