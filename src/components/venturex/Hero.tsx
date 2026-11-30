@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { motion, useReducedMotionConfig } from "framer-motion";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { EVENT, MARQUEE_BOTTOM, MARQUEE_TOP } from "./data";
@@ -9,60 +9,36 @@ import { pad, useCountdown } from "./useCountdown";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Dash long enough to cover the longest glyph outline at font-size 100 (viewBox units). */
-const DASH = 900;
-const PAD = 8;
+const WORDMARK = [..."VENTURE"].map((c) => ({ c, gold: false })).concat({ c: "X", gold: true });
 
 /**
- * VENTUREX wordmark drawn with an SVG stroke: stroke-dashoffset runs DASH → 0 so each letter's
- * outline traces itself, then the fill fades in. The viewBox is measured from the real text box
- * (after the web font loads), and the SVG is sized in `em`, so it follows the wrapper's font-size.
- * Reduced motion / "Pause motion": shown filled straight away (dashoffset is not a transform,
- * so Framer's reducedMotion would not skip it on its own).
+ * VENTUREX wordmark: split-letter reveal. Each letter rises out of a mask with a slight tilt and blur,
+ * staggered left → right; the gold X lands last. The mask has side padding so italic glyphs are not clipped.
+ * Reduced motion / "Pause motion": Framer skips the transforms; the blur (a filter) is dropped explicitly.
  */
-function StrokeWordmark({ ready, className }: { ready: boolean; className: string }) {
+function SplitWordmark({ ready, className }: { ready: boolean; className: string }) {
   const reduced = useReducedMotionConfig();
-  const textRef = useRef<SVGTextElement>(null);
-  const [box, setBox] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
-
-  useEffect(() => {
-    let alive = true;
-    const measure = () => {
-      const b = textRef.current?.getBBox();
-      if (alive && b && b.width) setBox({ x: b.x, y: b.y, w: b.width, h: b.height });
-    };
-    measure();
-    document.fonts?.ready.then(measure);
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  // CSS keyframes (Framer does not drive stroke-dashoffset on <tspan>): outline draws for ~65%, then the fill fades in
-  const draw = (delay: number): CSSProperties =>
-    reduced
-      ? {}
-      : ready
-        ? { animation: `vx-draw 3.2s cubic-bezier(.65,0,.35,1) ${delay}s both` }
-        : { strokeDashoffset: DASH, fillOpacity: 0 };
-
-  const vb = box ? `${box.x} ${box.y - PAD} ${box.w + PAD} ${box.h + PAD * 2}` : "0 -80 620 100";
-  const heightEm = box ? (box.h + PAD * 2) / 100 : 1;
+  const blur = (px: number) => (reduced ? {} : { filter: `blur(${px}px)` });
+  const hidden = { y: "110%", rotate: 10, opacity: 0, ...blur(8) };
+  const shown = { y: "0%", rotate: 0, opacity: 1, ...blur(0) };
 
   return (
-    <span className={`block ${className}`}>
-      <style>{`@keyframes vx-draw{0%{stroke-dashoffset:${DASH};fill-opacity:0}65%{stroke-dashoffset:0;fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1}}`}</style>
+    <span className="-mx-[0.2em] -mb-[0.06em] block overflow-hidden px-[0.2em] pb-[0.06em]">
       <span className="sr-only">VentureX</span>
-      <svg aria-hidden viewBox={vb} className="mx-auto block overflow-visible lg:mx-0" style={{ height: `${heightEm}em`, width: "auto" }}>
-        <text ref={textRef} x="0" y="0" fontSize="100" strokeWidth="1.6" strokeLinejoin="round" className={DISPLAY}>
-          <tspan fill="#FFFFFF" stroke="#FFFFFF" strokeDasharray={DASH} style={draw(0)}>
-            VENTURE
-          </tspan>
-          <tspan fill="#D9A43B" stroke="#D9A43B" strokeDasharray={DASH} style={draw(0.3)}>
-            X
-          </tspan>
-        </text>
-      </svg>
+      <span aria-hidden className={`block whitespace-nowrap ${className}`}>
+        {WORDMARK.map((l, i) => (
+          <motion.span
+            key={i}
+            className={`inline-block ${l.gold ? GOLD : ""}`}
+            style={{ transformOrigin: "0% 100%" }}
+            initial={hidden}
+            animate={ready ? shown : hidden}
+            transition={{ duration: 0.9, delay: 0.15 + i * 0.065, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {l.c}
+          </motion.span>
+        ))}
+      </span>
     </span>
   );
 }
@@ -137,7 +113,7 @@ export default function Hero({ ready }: { ready: boolean }) {
           {/* ---------- LEFT: giant type (centred on phones, left-aligned on desktop) ---------- */}
           <div className="text-center lg:text-left">
             <h1 className={`${DISPLAY} leading-[0.95]`}>
-              <StrokeWordmark ready={ready} className="text-[clamp(2.6rem,12.5vw,7rem)] lg:text-[clamp(3.5rem,min(8vw,17svh),9.5rem)]" />
+              <SplitWordmark ready={ready} className="text-[clamp(2.6rem,12.5vw,7rem)] lg:text-[clamp(3.5rem,min(8vw,17svh),9.5rem)]" />
               <MaskLine i={1} ready={ready} className="text-[clamp(1.3rem,5.6vw,2.6rem)] text-[#FFFFFF]/90 lg:text-[clamp(1.4rem,min(3.4vw,5.5svh),3.4rem)]">
                 Think. Strategize.
               </MaskLine>
