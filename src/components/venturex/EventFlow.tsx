@@ -23,6 +23,16 @@ const STEP = (1 - INTRO) / N;
 const STOPS = FLOW.map((_, i) => INTRO + (i + 0.5) * STEP);
 const XS = FLOW.map((_, i) => (i / (N - 1)) * 100);
 
+/*
+ * Sizes follow the screen so the panel is filled on phones and never overflows on short laptops.
+ * HEAD_FS: headline font size. After the intro it is scaled to 0.55 → 2 lines take ≈ 1.05 × HEAD_FS.
+ * BODY_TOP: just under the shrunk headline (2rem padding + tag + gap = 4.75rem).
+ * NUM_FS: giant number gets what is left after the headline, the step text (~12rem) and the track (~8.5rem).
+ */
+const HEAD_FS = "clamp(2.6rem, min(9vw, 13svh), 6.5rem)";
+const BODY_TOP = `calc(4.75rem + 1.05 * ${HEAD_FS})`;
+const NUM_FS = `clamp(5rem, min(48vw, calc(100svh - 30.25rem - 1.05 * ${HEAD_FS})), 15rem)`;
+
 /**
  * busybox-style pinned process.
  * Tall wrapper + sticky panel below the 80px navbar. The headline starts big in the middle,
@@ -81,8 +91,8 @@ export default function EventFlow() {
           <Tag>Event flow</Tag>
           <motion.h2
             id="flow-title"
-            style={{ scale: headScale, transformOrigin: "50% 0%" }}
-            className={`${DISPLAY} mt-4 text-[clamp(2.6rem,min(9vw,13svh),6.5rem)] leading-[0.95]`}
+            style={{ scale: headScale, transformOrigin: "50% 0%", fontSize: HEAD_FS }}
+            className={`${DISPLAY} mt-4 leading-[0.95]`}
           >
             From check-in
             <br />
@@ -91,13 +101,14 @@ export default function EventFlow() {
         </motion.div>
 
         {/* step body */}
-        <motion.div style={{ opacity: bodyOpacity }} className="absolute inset-x-0 bottom-40 top-48 flex flex-col items-center justify-center px-5">
+        <motion.div style={{ opacity: bodyOpacity, top: BODY_TOP }} className="absolute inset-x-0 bottom-36 flex flex-col items-center justify-center px-5">
           {/* giant number */}
-          <div className="relative h-[clamp(6rem,min(22vw,21svh),14rem)] w-full">
+          <div className="relative w-full" style={{ height: NUM_FS }}>
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
                 key={active}
-                className={`${DISPLAY} absolute inset-0 bg-gradient-to-b from-[#F2C66D] to-[#8A6418] bg-clip-text text-[clamp(6rem,min(22vw,21svh),14rem)] leading-none text-transparent`}
+                className={`${DISPLAY} absolute inset-0 bg-gradient-to-b from-[#F2C66D] to-[#8A6418] bg-clip-text leading-none text-transparent`}
+                style={{ fontSize: NUM_FS }}
                 initial={{ y: "60%", opacity: 0, ...blur(8) }}
                 animate={{ y: "0%", opacity: 1, ...blur(0) }}
                 exit={{ y: "-60%", opacity: 0, ...blur(8) }}
