@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useReducedMotionConfig, useSpring } from "framer-motion";
 
-/** Elements that make the circle grow. */
-const INTERACTIVE = "a, button, [role='button'], input, textarea, select, label, summary";
-const SIZE = 80; // full size (px); the resting circle is scaled down from this
+/** Elements that make the circle grow: the ACE logo, headings and buttons / links. */
+const GROW_ON = "img[src$='ace_logo.png'], h1, h2, a, button, [role='button']";
+const SIZE = 120; // grown size (px)
+const REST = 0.2; // shrinks to this while fading out
 
 /**
  * Negative-mask cursor: a white circle with mix-blend-mode "difference" follows the mouse,
- * so everything under it is shown inverted. Grows over links / buttons / fields.
+ * so everything under it is shown inverted. Only appears over the ACE logo, headings and buttons / links;
+ * hidden the rest of the time.
  * Mouse devices only (no touch). The native cursor stays visible, so clicking and typing are unchanged.
  * Reduced motion / "Pause motion": follows the pointer directly (no spring lag).
  */
@@ -37,7 +39,7 @@ export default function NegativeCursor() {
       x.set(e.clientX);
       y.set(e.clientY);
       setVisible(true);
-      setHover(!!(e.target as Element | null)?.closest?.(INTERACTIVE));
+      setHover(!!(e.target as Element | null)?.closest?.(GROW_ON));
     };
     const leave = () => setVisible(false);
     window.addEventListener("pointermove", move, { passive: true });
@@ -62,8 +64,8 @@ export default function NegativeCursor() {
         x: reduced ? x : sx,
         y: reduced ? y : sy,
       }}
-      initial={{ scale: 0.4, opacity: 0 }}
-      animate={{ scale: hover ? 1 : 0.4, opacity: visible ? 1 : 0 }}
+      initial={{ scale: REST, opacity: 0 }}
+      animate={{ scale: hover ? 1 : REST, opacity: visible && hover ? 1 : 0 }}
       transition={{ scale: { type: "spring", stiffness: 300, damping: 22 }, opacity: { duration: 0.2 } }}
     />
   );
