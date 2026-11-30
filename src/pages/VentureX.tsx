@@ -10,7 +10,6 @@ import Challenge from "@/components/venturex/Challenge";
 import EventFlow from "@/components/venturex/EventFlow";
 import PitchList from "@/components/venturex/PitchList";
 import RulesJudging from "@/components/venturex/RulesJudging";
-import Leaders from "@/components/venturex/Leaders";
 import RegisterSection from "@/components/venturex/RegisterSection";
 import Faq from "@/components/venturex/Faq";
 import Closing from "@/components/venturex/Closing";
@@ -89,7 +88,6 @@ export default function VentureX() {
           <EventFlow />
           <PitchList />
           <RulesJudging />
-          <Leaders />
 
           <RegisterSection />
           <Faq />
