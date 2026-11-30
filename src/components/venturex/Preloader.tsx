@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, animate, motion, useReducedMotion } from "framer-motion";
 import { EVENT } from "./data";
-import { MONO } from "./styles";
-import { GlassCube, Rays } from "./ui";
 
 const SESSION_KEY = "venturex-preloaded";
 
@@ -24,7 +22,7 @@ type Props = {
 };
 
 /**
- * busybox-style loading screen: 000% → 100% counter, glass cube, rays.
+ * Loading screen: ACE logo with a 000% → 100% counter in the centre.
  * Covers the fixed site navbar, locks scroll while visible, exits with an upward wipe.
  */
 export default function Preloader({ onDone }: Props) {
@@ -79,23 +77,26 @@ export default function Preloader({ onDone }: Props) {
           exit={{ clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
         >
-          <Rays />
-
-          <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
-            <GlassCube size={70} />
-          </motion.div>
-
-          {/* corners */}
-          <span className={`absolute left-5 top-5 text-[0.7rem] text-[#FFFFFF]/70 ${MONO}`}>{EVENT.name} · ACE</span>
-          <span className={`absolute right-5 top-5 text-[0.7rem] text-[#FFFFFF]/50 ${MONO}`}>{EVENT.dateLabel}</span>
-
-          <span
-            aria-hidden
-            className="absolute bottom-4 left-5 font-['JetBrains_Mono',ui-monospace,monospace] text-[clamp(2.4rem,10vw,6rem)] font-light leading-none tabular-nums text-[#FFFFFF]"
-          >
-            {String(pct).padStart(3, "0")}%
-          </span>
-          <span className={`absolute bottom-6 right-5 text-[0.7rem] text-[#D9A43B] ${MONO}`}>Loading your pitch…</span>
+          {/* ACE logo + percentage, centred */}
+          <div className="flex flex-col items-center gap-6">
+            <motion.img
+              src="/ace_logo.png"
+              alt=""
+              aria-hidden
+              width={112}
+              height={112}
+              className="h-24 w-24 object-contain sm:h-28 sm:w-28"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            />
+            <span
+              aria-hidden
+              className="font-['JetBrains_Mono',ui-monospace,monospace] text-[clamp(2.4rem,9vw,5rem)] font-light leading-none tabular-nums text-[#FFFFFF]"
+            >
+              {String(pct).padStart(3, "0")}%
+            </span>
+          </div>
 
           {/* progress hairline */}
           <span aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-[#D9A43B]/20">
