@@ -133,50 +133,88 @@ export const Marquee = ({ items, reverse, className = "" }: { items: string[]; r
 /* ---------- swap button: arrow circle slides across, white wipes in behind, label swaps ---------- */
 // hover and keyboard focus share the same state (classes written out in full so Tailwind generates them)
 const SWAP_T = "transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none";
+const SWAP_SIZE = {
+  md: {
+    box: "h-14 pl-[4.25rem] pr-8 text-[0.72rem] tracking-[0.2em]",
+    hoverLabel: "left-8",
+    circle: "left-1.5 h-11 w-11 group-hover:left-[calc(100%-3.125rem)] group-focus-visible:left-[calc(100%-3.125rem)]",
+    icon: "h-4 w-4",
+  },
+  sm: {
+    box: "h-10 pl-12 pr-5 text-[0.62rem] tracking-[0.16em]",
+    hoverLabel: "left-5",
+    circle: "left-1 h-8 w-8 group-hover:left-[calc(100%-2.25rem)] group-focus-visible:left-[calc(100%-2.25rem)]",
+    icon: "h-3.5 w-3.5",
+  },
+} as const;
 
-export const SwapButton = ({
-  href,
-  label,
-  hoverLabel,
-  ghost,
-  className = "",
-}: {
-  href: string;
-  label: string;
+type SwapProps = {
+  label: ReactNode;
   hoverLabel: string;
   ghost?: boolean;
+  size?: keyof typeof SWAP_SIZE;
+  /** Icon inside the circle (default: arrow). */
+  icon?: ReactNode;
   className?: string;
-}) => (
-  <a
-    href={href}
-    className={`group relative inline-flex h-14 items-center overflow-hidden rounded-full border border-[#D9A43B] pl-[4.25rem] pr-8 text-[0.72rem] font-bold uppercase tracking-[0.2em] outline-none ${SWAP_T} hover:border-[#FFFFFF] focus-visible:border-[#FFFFFF] focus-visible:ring-2 focus-visible:ring-[#FFC72C] focus-visible:ring-offset-2 focus-visible:ring-offset-black ${MONO} ${
-      ghost ? "text-[#D9A43B]" : "bg-[#D9A43B] text-[#000000]"
-    } ${className}`}
-  >
-    {/* white wipe, left → right */}
-    <span aria-hidden className={`absolute inset-0 origin-left scale-x-0 bg-[#FFFFFF] ${SWAP_T} group-hover:scale-x-100 group-focus-visible:scale-x-100`} />
-
-    {/* labels */}
-    <span className={`relative whitespace-nowrap ${SWAP_T} group-hover:-translate-y-4 group-hover:opacity-0 group-focus-visible:-translate-y-4 group-focus-visible:opacity-0`}>
-      {label}
-    </span>
-    <span
-      aria-hidden
-      className={`absolute inset-y-0 left-8 flex translate-y-4 items-center whitespace-nowrap text-[#000000] opacity-0 ${SWAP_T} group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100`}
-    >
-      {hoverLabel}
-    </span>
-
-    {/* arrow circle: left → right, black on the white wipe */}
-    <span
-      aria-hidden
-      className={`absolute left-1.5 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full ${
-        ghost
-          ? "bg-[#D9A43B] text-[#000000] group-hover:bg-[#000000] group-hover:text-[#FFFFFF] group-focus-visible:bg-[#000000] group-focus-visible:text-[#FFFFFF]"
-          : "bg-[#000000] text-[#D9A43B] group-hover:text-[#FFFFFF] group-focus-visible:text-[#FFFFFF]"
-      } ${SWAP_T} group-hover:left-[calc(100%-3.125rem)] group-focus-visible:left-[calc(100%-3.125rem)]`}
-    >
-      <ArrowRight className="h-4 w-4" />
-    </span>
-  </a>
+} & (
+  | { href: string }
+  | {
+      href?: undefined;
+      type?: "button" | "submit";
+      onClick?: () => void;
+      disabled?: boolean;
+      "aria-pressed"?: boolean;
+    }
 );
+
+export const SwapButton = (props: SwapProps) => {
+  const { label, hoverLabel, ghost, size = "md", icon, className = "" } = props;
+  const z = SWAP_SIZE[size];
+  const cls = `group relative inline-flex items-center overflow-hidden rounded-full border border-[#D9A43B] font-bold uppercase outline-none ${SWAP_T} hover:border-[#FFFFFF] focus-visible:border-[#FFFFFF] focus-visible:ring-2 focus-visible:ring-[#FFC72C] focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:pointer-events-none disabled:opacity-50 ${MONO} ${z.box} ${
+    ghost ? "text-[#D9A43B]" : "bg-[#D9A43B] text-[#000000]"
+  } ${className}`;
+
+  const inner = (
+    <>
+      {/* white wipe, left → right */}
+      <span aria-hidden className={`absolute inset-0 origin-left scale-x-0 bg-[#FFFFFF] ${SWAP_T} group-hover:scale-x-100 group-focus-visible:scale-x-100`} />
+
+      {/* labels */}
+      <span className={`relative whitespace-nowrap ${SWAP_T} group-hover:-translate-y-4 group-hover:opacity-0 group-focus-visible:-translate-y-4 group-focus-visible:opacity-0`}>
+        {label}
+      </span>
+      <span
+        aria-hidden
+        className={`absolute inset-y-0 flex translate-y-4 items-center whitespace-nowrap text-[#000000] opacity-0 ${z.hoverLabel} ${SWAP_T} group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100`}
+      >
+        {hoverLabel}
+      </span>
+
+      {/* icon circle: left → right, black on the white wipe */}
+      <span
+        aria-hidden
+        className={`absolute top-1/2 grid -translate-y-1/2 place-items-center rounded-full ${z.circle} ${
+          ghost
+            ? "bg-[#D9A43B] text-[#000000] group-hover:bg-[#000000] group-hover:text-[#FFFFFF] group-focus-visible:bg-[#000000] group-focus-visible:text-[#FFFFFF]"
+            : "bg-[#000000] text-[#D9A43B] group-hover:text-[#FFFFFF] group-focus-visible:text-[#FFFFFF]"
+        } ${SWAP_T}`}
+      >
+        {icon ?? <ArrowRight className={z.icon} />}
+      </span>
+    </>
+  );
+
+  if (props.href !== undefined) {
+    return (
+      <a href={props.href} className={cls}>
+        {inner}
+      </a>
+    );
+  }
+  const b = props as Extract<SwapProps, { href?: undefined }>;
+  return (
+    <button type={b.type ?? "button"} onClick={b.onClick} disabled={b.disabled} aria-pressed={b["aria-pressed"]} className={cls}>
+      {inner}
+    </button>
+  );
+};

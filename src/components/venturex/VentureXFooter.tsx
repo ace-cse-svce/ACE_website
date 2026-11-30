@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowUp, Pause, Play } from "lucide-react";
 import { EVENT } from "./data";
 import { DISPLAY, MONO } from "./styles";
+import { SwapButton } from "./ui";
 
 type Props = { paused: boolean; onTogglePause: () => void };
 
@@ -16,18 +17,16 @@ export default function VentureXFooter({ paused, onTogglePause }: Props) {
         <span>{EVENT.organiser}</span>
         <span className="hidden md:inline">{EVENT.college}</span>
         <div className="flex gap-2">
-          <button
-            type="button"
+          <SwapButton
+            ghost
+            size="sm"
             onClick={onTogglePause}
             aria-pressed={paused}
-            className="inline-flex items-center gap-2 border border-[#D9A43B]/30 px-3 py-1.5 transition-colors hover:border-[#D9A43B] hover:text-[#D9A43B]"
-          >
-            {paused ? <Play aria-hidden className="h-3 w-3" /> : <Pause aria-hidden className="h-3 w-3" />}
-            {paused ? "Play motion" : "Pause motion"}
-          </button>
-          <a href="#top" className="inline-flex items-center gap-2 border border-[#D9A43B]/30 px-3 py-1.5 transition-colors hover:border-[#D9A43B] hover:text-[#D9A43B]">
-            Top <ArrowUp aria-hidden className="h-3 w-3" />
-          </a>
+            icon={paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+            label={paused ? "Play motion" : "Pause motion"}
+            hoverLabel={paused ? "Resume" : "Stop"}
+          />
+          <SwapButton ghost size="sm" href="#top" icon={<ArrowUp className="h-3.5 w-3.5" />} label="Top" hoverLabel="Up" />
         </div>
       </div>
 

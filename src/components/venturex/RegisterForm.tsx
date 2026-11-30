@@ -6,7 +6,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { CheckCircle2, Loader2, Lock, Send, Users } from "lucide-react";
 import { EVENT } from "./data";
-import { BTN_GOLD, DISPLAY, MONO } from "./styles";
+import { DISPLAY, MONO } from "./styles";
+import { SwapButton } from "./ui";
 import { pad } from "./useCountdown";
 
 /* =============================================================
@@ -261,10 +262,14 @@ export default function RegisterForm() {
         <input id="vx-website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
       </div>
 
-      <button type="submit" disabled={disabled} className={`${BTN_GOLD} w-full justify-center disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto`}>
-        {submit.isPending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin motion-reduce:animate-none" /> : <Send aria-hidden className="h-4 w-4" />}
-        {closed ? "Registrations closed" : full ? "Registrations full" : notConnected ? "Opening soon" : submit.isPending ? "Registering…" : "Register team"}
-      </button>
+      <SwapButton
+        type="submit"
+        disabled={disabled}
+        className="w-full sm:w-auto"
+        icon={submit.isPending ? <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" /> : <Send className="h-4 w-4" />}
+        label={closed ? "Registrations closed" : full ? "Registrations full" : notConnected ? "Opening soon" : submit.isPending ? "Registering…" : "Register team"}
+        hoverLabel="Lock it in"
+      />
     </form>
   );
 }
