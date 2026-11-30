@@ -1,3 +1,10 @@
+import ratanTata from "@/assets/venturex/leaders/ratan-tata.jpg";
+import apjAbdulKalam from "@/assets/venturex/leaders/apj-abdul-kalam.jpg";
+import steveJobs from "@/assets/venturex/leaders/steve-jobs.jpg";
+import reidHoffman from "@/assets/venturex/leaders/reid-hoffman.jpg";
+import paulGraham from "@/assets/venturex/leaders/paul-graham.jpg";
+import peterDrucker from "@/assets/venturex/leaders/peter-drucker.jpg";
+
 // =============================================================
 // VentureX – all event content lives here.
 // Edit this file to change text, dates, leaders or contacts.
@@ -70,29 +77,33 @@ export type Leader = {
   photo?: string;
 };
 
-// EDIT: add photo URLs (e.g. after `npm run r2:upload`). Initials show until then.
+// Photos supplied by the club (src/assets/venturex/leaders). Remove `photo` to fall back to initials.
 export const LEADERS: Leader[] = [
   {
     name: "Ratan Tata",
     role: "Former Chairman, Tata Group",
     quote: "I don't believe in taking right decisions. I take decisions and then make them right.",
+    photo: ratanTata,
   },
   {
     name: "Dr. A.P.J. Abdul Kalam",
     role: "Former President of India",
     quote: "Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.",
+    photo: apjAbdulKalam,
   },
-  { name: "Steve Jobs", role: "Co-founder, Apple", quote: "Stay hungry. Stay foolish." },
+  { name: "Steve Jobs", role: "Co-founder, Apple", quote: "Stay hungry. Stay foolish.", photo: steveJobs },
   {
     name: "Reid Hoffman",
     role: "Co-founder, LinkedIn",
     quote: "If you are not embarrassed by the first version of your product, you've launched too late.",
+    photo: reidHoffman,
   },
-  { name: "Paul Graham", role: "Co-founder, Y Combinator", quote: "Make something people want." },
+  { name: "Paul Graham", role: "Co-founder, Y Combinator", quote: "Make something people want.", photo: paulGraham },
   {
     name: "Peter Drucker",
     role: "Father of Modern Management",
     quote: "The best way to predict the future is to create it.",
+    photo: peterDrucker,
   },
 ];
 
