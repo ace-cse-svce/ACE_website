@@ -8,6 +8,8 @@ import Preloader from "@/components/venturex/Preloader";
 import Hero from "@/components/venturex/Hero";
 import Challenge from "@/components/venturex/Challenge";
 import EventFlow from "@/components/venturex/EventFlow";
+import PitchList from "@/components/venturex/PitchList";
+import RulesJudging from "@/components/venturex/RulesJudging";
 
 export default function VentureX() {
   const [ready, setReady] = useState(false);
@@ -39,6 +41,8 @@ export default function VentureX() {
           <Hero ready={ready} />
           <Challenge />
           <EventFlow />
+          <PitchList />
+          <RulesJudging />
 
           {/* TEMP anchor so "Register your team" works: replaced in Phase 7 */}
           <section id="register" className="scroll-mt-20 border-t border-[#D9A43B]/15 py-32 text-center">
