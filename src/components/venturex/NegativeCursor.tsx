@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue } from "framer-motion";
 
-/** Elements that turn the ring into the negative mask: the ACE logo, headings and buttons / links. */
-const GROW_ON = "img[src$='ace_logo.png'], h1, h2, a, button, [role='button']";
+/** Elements that turn the ring into the negative mask: the ACE logo and headings only (not buttons). */
+const GROW_ON = "img[src$='ace_logo.png'], h1, h2";
 const SIZE = 120; // ring size when grown (px)
 const RING = 36 / SIZE; // resting ring ≈ 36px
 const BORDER = 1.5 / RING; // so the resting ring's line renders ~1.5px after scaling
@@ -16,7 +16,7 @@ html.vx-cursor input, html.vx-cursor textarea, html.vx-cursor select { cursor: t
 /**
  * Custom cursor: a dot inside a ring, both locked to the pointer (no lag).
  * Both use mix-blend-mode "difference", so they read on dark and light areas.
- * Over the ACE logo, headings and buttons the ring grows and fills → negative-mask effect.
+ * Over the ACE logo and headings the ring grows and fills → negative-mask effect (buttons keep the plain ring).
  * Mouse devices only (no touch).
  */
 export default function NegativeCursor() {

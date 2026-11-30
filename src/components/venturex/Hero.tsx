@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
 import { motion, useReducedMotionConfig } from "framer-motion";
-import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { EVENT, MARQUEE_BOTTOM, MARQUEE_TOP } from "./data";
-import { BTN_GHOST, BTN_GOLD, DISPLAY, GOLD, MONO } from "./styles";
-import { Marquee, Rays } from "./ui";
+import { DISPLAY, GOLD, MONO } from "./styles";
+import { Marquee, Rays, SwapButton } from "./ui";
 import LeaderFrame from "./LeaderFrame";
 import { pad, useCountdown } from "./useCountdown";
 
@@ -144,12 +143,8 @@ export default function Hero({ ready }: { ready: boolean }) {
               </dl>
 
               <div className="mt-8 flex flex-wrap justify-center gap-3 lg:mt-[3svh] lg:justify-start">
-                <a href="#register" className={BTN_GOLD}>
-                  Register your team <ArrowRight className="h-4 w-4" />
-                </a>
-                <a href="#challenge" className={BTN_GHOST}>
-                  How it works <ArrowDownRight className="h-4 w-4" />
-                </a>
+                <SwapButton href="#register" label="Register your team" hoverLabel="Only 25 slots" />
+                <SwapButton href="#challenge" label="How it works" hoverLabel="See the flow" ghost />
               </div>
             </motion.div>
           </div>

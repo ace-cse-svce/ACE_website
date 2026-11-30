@@ -1,7 +1,7 @@
-import { ArrowRight, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { POCS } from "./data";
-import { BTN_GOLD, DISPLAY, GOLD, MONO } from "./styles";
-import { Brackets, GlassCube, Rays, Reveal, Tag } from "./ui";
+import { DISPLAY, GOLD, MONO } from "./styles";
+import { Brackets, GlassCube, Rays, Reveal, SwapButton, Tag } from "./ui";
 
 /** A phone number is "real" once the placeholder zeros are replaced in data.ts. */
 const isRealPhone = (p: string) => !/0{5}/.test(p.replace(/\s/g, ""));
@@ -27,9 +27,7 @@ export default function Closing() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <a href="#register" className={`${BTN_GOLD} mt-10`}>
-            Lock your slot <ArrowRight aria-hidden className="h-4 w-4" />
-          </a>
+          <SwapButton href="#register" label="Lock your slot" hoverLabel="Grab it now" className="mt-10" />
         </Reveal>
 
         <div className="mt-20">
