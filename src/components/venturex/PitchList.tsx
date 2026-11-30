@@ -23,31 +23,45 @@ export default function PitchList() {
     let timer = 0;
     let current: number | null = null;
     let changedAt = 0;
-    // switch rows only after the 500 ms sweep has finished, so a started fill always completes
-    const commit = (next: number | null) => {
-      if (next === current) return;
+    let listWasBelow = true; // which side we entered from → start at row 01 (scrolling down) or the last row (scrolling up)
+
+    // Move ONE row at a time towards the target, and only after the current sweep (HOLD_MS) has finished,
+    // so the rows always light up in order and every started fill completes.
+    const commit = (target: number | null, last: number) => {
+      if (target === current) return;
       const wait = HOLD_MS - (performance.now() - changedAt);
       if (current !== null && wait > 0) {
         window.clearTimeout(timer);
         timer = window.setTimeout(update, wait);
         return;
       }
+      let next: number | null;
+      if (target === null) next = null;
+      else if (current === null) next = listWasBelow ? 0 : last;
+      else next = current + Math.sign(target - current);
       current = next;
       changedAt = performance.now();
       setActive(next);
+      if (next !== target) {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(update, HOLD_MS);
+      }
     };
+
     const update = () => {
       frame = 0;
       const list = listRef.current;
       if (!list) return;
+      const last = list.children.length - 1;
       const mid = window.innerHeight / 2;
       const box = list.getBoundingClientRect();
       // only while the middle of the screen is over the list
       if (box.top > mid || box.bottom < mid) {
-        commit(null);
+        if (current === null) listWasBelow = box.top > mid;
+        commit(null, last);
         return;
       }
-      // the row whose centre is closest to the middle of the screen → never skips a row
+      // target = the row whose centre is closest to the middle of the screen
       let best = 0;
       let bestDist = Infinity;
       Array.from(list.children).forEach((row, i) => {
@@ -58,7 +72,7 @@ export default function PitchList() {
           best = i;
         }
       });
-      commit(best);
+      commit(best, last);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
