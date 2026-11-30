@@ -318,7 +318,7 @@ export default function RegisterForm() {
         ) : notConnected ? (
           <span className="text-[#FFC72C]">Registration opens soon</span>
         ) : full ? (
-          <span className="text-[#FFC72C]">All {max} slots are taken</span>
+          <span className="text-[#FFC72C]">Registration closed · all {max} slots are taken</span>
         ) : left != null ? (
           <span className="text-[#A3A3A3]">
             <b className="text-[#FFC72C]">{left}</b> of {max} team slots left
@@ -419,7 +419,7 @@ export default function RegisterForm() {
           closed
             ? "Registrations closed"
             : full
-              ? "Registrations full"
+              ? "Registrations closed"
               : notConnected
                 ? "Opening soon"
                 : submit.isPending
