@@ -65,34 +65,34 @@ export default function Hero({ ready }: { ready: boolean }) {
       >
         <Rays className="opacity-60" />
 
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-16 pt-10 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1.25fr_.75fr] lg:items-center lg:pt-12">
+        <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-16 pt-10 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1.25fr_.75fr] lg:items-center lg:gap-10 lg:py-6">
           {/* ---------- LEFT: giant type ---------- */}
           <div>
             <motion.p {...fadeUp(0)} className={`flex flex-wrap items-center gap-3 text-[0.68rem] text-[#B9AE9C] ${MONO}`}>
-              <img src="/ace_logo.png" alt="ACE logo" width={48} height={48} className="h-12 w-12 object-contain" /> ACE · Dept. of CSE · SVCE presents
+              <img src="/ace_logo.png" alt="ACE logo" width={40} height={40} className="h-10 w-10 object-contain" /> ACE · Dept. of CSE · SVCE presents
             </motion.p>
 
-            <h1 className={`${DISPLAY} mt-6 leading-[0.95]`}>
-              <MaskLine i={0} ready={ready} className="text-[clamp(4.5rem,14vw,11rem)]">
+            <h1 className={`${DISPLAY} mt-6 leading-[0.95] lg:mt-4`}>
+              <MaskLine i={0} ready={ready} className="text-[clamp(4.5rem,14vw,11rem)] lg:text-[clamp(4.5rem,min(13vw,19svh),11rem)]">
                 Venture<span className={GOLD}>X</span>
               </MaskLine>
-              <MaskLine i={1} ready={ready} className="text-[clamp(1.9rem,5vw,3.6rem)] text-[#F4EBDD]/90">
+              <MaskLine i={1} ready={ready} className="text-[clamp(1.9rem,5vw,3.6rem)] text-[#F4EBDD]/90 lg:text-[clamp(1.6rem,min(4.5vw,6.5svh),3.6rem)]">
                 Think. Strategize.
               </MaskLine>
-              <MaskLine i={2} ready={ready} className={`text-[clamp(1.9rem,5vw,3.6rem)] ${GOLD}`}>
+              <MaskLine i={2} ready={ready} className={`text-[clamp(1.9rem,5vw,3.6rem)] lg:text-[clamp(1.6rem,min(4.5vw,6.5svh),3.6rem)] ${GOLD}`}>
                 Innovate. Pitch.
               </MaskLine>
             </h1>
 
             <motion.div {...fadeUp(0.55)}>
-              <p className="mt-8 max-w-xl text-[#B9AE9C]">
+              <p className="mt-8 max-w-xl text-[#B9AE9C] lg:mt-5">
                 An unexpected <span className="text-[#F4EBDD]">problem</span>. An innovative{" "}
                 <span className="text-[#F4EBDD]">solution</span>. A winning <span className="text-[#F4EBDD]">pitch</span>. Teams of{" "}
                 {EVENT.teamSize} turn a surprise business problem into a startup and pitch it to the judges, with no AI and no internet.
               </p>
 
               {/* meta cells */}
-              <dl className="mt-8 grid grid-cols-3 border border-[#D9A43B]/25">
+              <dl className="mt-8 grid grid-cols-3 border border-[#D9A43B]/25 lg:mt-5">
                 {[
                   ["Date", EVENT.dateLabel],
                   ["Time", EVENT.timeLabel],
@@ -105,7 +105,7 @@ export default function Hero({ ready }: { ready: boolean }) {
                 ))}
               </dl>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap gap-3 lg:mt-5">
                 <a href="#register" className={BTN_GOLD}>
                   Register your team <ArrowRight className="h-4 w-4" />
                 </a>
@@ -117,10 +117,10 @@ export default function Hero({ ready }: { ready: boolean }) {
           </div>
 
           {/* ---------- RIGHT: leader frame + countdown ---------- */}
-          <div className="mx-auto w-full max-w-md self-center">
+          <div className="mx-auto w-full max-w-md self-center lg:w-[min(28rem,calc((100svh-19rem)*0.8+1rem))]">
             <LeaderFrame ready={ready} />
             <motion.div
-              className="mt-6"
+              className="mt-6 lg:mt-4"
               initial={{ opacity: 0 }}
               animate={{ opacity: ready ? 1 : 0 }}
               transition={{ delay: 0.6, duration: 0.8 }}

@@ -1,14 +1,32 @@
 import { useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotionConfig, useScroll } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionTemplate,
+  useMotionValueEvent,
+  useReducedMotionConfig,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { ArrowDown } from "lucide-react";
 import { FLOW } from "./data";
 import { DISPLAY, MONO } from "./styles";
 import { Tag } from "./ui";
 import { pad } from "./useCountdown";
 
+const N = FLOW.length;
+/** First 15% of the scroll is the headline intro; the steps share the rest. */
+const INTRO = 0.15;
+const STEP = (1 - INTRO) / N;
+/** Progress value at the middle of each step → where the dot sits on the track. */
+const STOPS = FLOW.map((_, i) => INTRO + (i + 0.5) * STEP);
+const XS = FLOW.map((_, i) => (i / (N - 1)) * 100);
+
 /**
  * busybox-style pinned process.
- * The section is tall; its inner block sticks below the 80px navbar while you scroll,
- * and the giant step number (01 → 05) changes with scroll progress.
+ * Tall wrapper + sticky panel below the 80px navbar. The headline starts big in the middle,
+ * then shrinks to the top; the giant step number, label and a dot on the track follow scroll progress.
  */
 export default function EventFlow() {
   const ref = useRef<HTMLElement>(null);
@@ -16,17 +34,29 @@ export default function EventFlow() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
   useMotionValueEvent(scrollYProgress, "change", (p) => {
-    const next = Math.min(FLOW.length - 1, Math.max(0, Math.floor(p * FLOW.length)));
+    const next = Math.min(N - 1, Math.max(0, Math.floor((p - INTRO) / STEP)));
     setActive((cur) => (cur === next ? cur : next));
   });
 
-  const step = FLOW[active];
+  // headline: big + centred → small at the top
+  const headScale = useTransform(scrollYProgress, [0, INTRO], [1, 0.55]);
+  const headY = useTransform(scrollYProgress, [0, INTRO], ["24svh", "0svh"]);
+  const bodyOpacity = useTransform(scrollYProgress, [INTRO * 0.55, INTRO], [0, 1]);
+
+  // dot on the track: per-step coordinates, smoothed with a spring (raw value when motion is reduced)
+  const rawX = useTransform(scrollYProgress, STOPS, XS);
+  const springX = useSpring(rawX, { stiffness: 140, damping: 24, mass: 0.6 });
   // MotionConfig "user" only skips transforms; filter would still animate, so drop the blur explicitly
   const reduced = useReducedMotionConfig(); // respects OS setting AND the footer "Pause motion" button
+  const x = reduced ? rawX : springX;
+  const dotLeft = useMotionTemplate`${x}%`;
+  const fill = useTransform(x, [0, 100], [0, 1]);
   const blur = (px: number) => (reduced ? {} : { filter: `blur(${px}px)` });
 
+  const step = FLOW[active];
+
   return (
-    <section ref={ref} id="flow" aria-labelledby="flow-title" className="relative scroll-mt-20" style={{ height: `${FLOW.length * 75 + 25}vh` }}>
+    <section ref={ref} id="flow" aria-labelledby="flow-title" className="relative scroll-mt-20" style={{ height: `${N * 80 + 50}vh` }}>
       {/* full list for screen readers (the visual version only shows one step at a time) */}
       <ol className="sr-only">
         {FLOW.map((s, i) => (
@@ -36,7 +66,7 @@ export default function EventFlow() {
         ))}
       </ol>
 
-      <div aria-hidden className="sticky top-20 flex h-[calc(100svh-5rem)] flex-col items-center justify-center overflow-hidden px-5 text-center">
+      <div aria-hidden className="sticky top-20 flex h-[calc(100svh-5rem)] flex-col items-center overflow-hidden px-5 pt-8 text-center">
         {/* vertical hairlines */}
         <div className="pointer-events-none absolute inset-0 flex justify-between px-[8%] opacity-40">
           {Array.from({ length: 6 }).map((_, i) => (
@@ -44,59 +74,93 @@ export default function EventFlow() {
           ))}
         </div>
         {/* warm glow */}
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[60vmin] w-[60vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(217,164,59,.14),transparent_65%)]" />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(217,164,59,.16),transparent_65%)]" />
 
-        <Tag>Event flow</Tag>
-        <h2 id="flow-title" className={`${DISPLAY} mt-4 text-[clamp(1.4rem,3vw,2rem)] leading-tight`}>
-          From check-in
-          <br />
-          to winning pitch
-        </h2>
-
-        {/* giant number */}
-        <div className="relative mt-4 h-[clamp(7rem,22vw,14rem)] w-full">
-          <AnimatePresence mode="popLayout" initial={false}>
-            <motion.span
-              key={active}
-              className={`${DISPLAY} absolute inset-0 bg-gradient-to-b from-[#F2C66D] to-[#8A6418] bg-clip-text text-[clamp(7rem,22vw,14rem)] leading-none text-transparent`}
-              initial={{ y: "60%", opacity: 0, ...blur(8) }}
-              animate={{ y: "0%", opacity: 1, ...blur(0) }}
-              exit={{ y: "-60%", opacity: 0, ...blur(8) }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {pad(active + 1)}
-            </motion.span>
-          </AnimatePresence>
-        </div>
-
-        {/* step label + text. popLayout, not "wait": "wait" can stick on a stale step when keys change faster than the exit (fast scroll / fling) */}
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.div
-            key={step.title}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.3 }}
-            className="flex min-h-[8.5rem] flex-col items-center"
+        {/* headline (intro) */}
+        <motion.div style={{ y: headY }} className="relative z-10 flex flex-col items-center">
+          <Tag>Event flow</Tag>
+          <motion.h2
+            id="flow-title"
+            style={{ scale: headScale, transformOrigin: "50% 0%" }}
+            className={`${DISPLAY} mt-4 text-[clamp(2.6rem,min(9vw,13svh),6.5rem)] leading-[0.95]`}
           >
-            <span className="mb-1 h-5 w-px bg-[#D9A43B]" />
-            <span className={`border border-[#D9A43B] px-3 py-1 text-xs text-[#F4EBDD] ${MONO}`}>{step.title}</span>
-            <p className="mt-4 max-w-sm text-[#B9AE9C]">{step.text}</p>
-          </motion.div>
-        </AnimatePresence>
+            From check-in
+            <br />
+            <span className="bg-gradient-to-b from-[#F2C66D] to-[#B8862A] bg-clip-text text-transparent">to winning pitch</span>
+          </motion.h2>
+        </motion.div>
 
-        {/* progress ticks */}
-        <div className="absolute bottom-8 flex items-center gap-2">
-          {FLOW.map((s, i) => (
-            <span
-              key={s.title}
-              className={`h-1 transition-all duration-500 ${i === active ? "w-10 bg-[#D9A43B]" : i < active ? "w-4 bg-[#D9A43B]/60" : "w-4 bg-[#D9A43B]/20"}`}
+        {/* step body */}
+        <motion.div style={{ opacity: bodyOpacity }} className="absolute inset-x-0 bottom-40 top-48 flex flex-col items-center justify-center px-5">
+          {/* giant number */}
+          <div className="relative h-[clamp(6rem,min(22vw,21svh),14rem)] w-full">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={active}
+                className={`${DISPLAY} absolute inset-0 bg-gradient-to-b from-[#F2C66D] to-[#8A6418] bg-clip-text text-[clamp(6rem,min(22vw,21svh),14rem)] leading-none text-transparent`}
+                initial={{ y: "60%", opacity: 0, ...blur(8) }}
+                animate={{ y: "0%", opacity: 1, ...blur(0) }}
+                exit={{ y: "-60%", opacity: 0, ...blur(8) }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {pad(active + 1)}
+              </motion.span>
+            </AnimatePresence>
+          </div>
+
+          {/* step label + text. popLayout, not "wait": "wait" can stick on a stale step when keys change faster than the exit (fast scroll / fling) */}
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.div
+              key={step.title}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.3 }}
+              className="flex flex-col items-center"
+            >
+              <span className="mb-1 h-5 w-px bg-[#D9A43B]" />
+              <span className={`border border-[#D9A43B] px-4 py-1.5 text-sm text-[#F4EBDD] sm:text-base ${MONO}`}>{step.title}</span>
+              <p className="mt-4 max-w-md text-lg text-[#B9AE9C] sm:text-xl">{step.text}</p>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* scroll hint */}
+          <p className={`mt-6 flex items-center gap-2 text-[0.7rem] text-[#B9AE9C]/80 ${MONO}`}>
+            {active === N - 1 ? "Keep scrolling" : "Scroll down"}
+            <motion.span animate={{ y: [0, 4, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}>
+              <ArrowDown className="h-3.5 w-3.5 text-[#D9A43B]" />
+            </motion.span>
+          </p>
+        </motion.div>
+
+        {/* track: one node per step, a gold fill and a dot that follows scroll */}
+        <motion.div style={{ opacity: bodyOpacity }} className="absolute inset-x-0 bottom-24 mx-auto w-[min(56rem,calc(100%-3rem))]">
+          <div className="relative h-px bg-[#D9A43B]/25">
+            <motion.div style={{ scaleX: fill }} className="absolute inset-0 origin-left bg-[#D9A43B]" />
+            {FLOW.map((s, i) => (
+              <div key={s.title} className="absolute top-0 -translate-x-1/2" style={{ left: `${XS[i]}%` }}>
+                <span
+                  className={`block h-2.5 w-2.5 -translate-y-1/2 rotate-45 border transition-colors duration-300 motion-reduce:transition-none ${
+                    i <= active ? "border-[#D9A43B] bg-[#D9A43B]" : "border-[#D9A43B]/50 bg-[#0B0905]"
+                  }`}
+                />
+                <span
+                  className={`absolute left-1/2 top-3 -translate-x-1/2 whitespace-nowrap text-[0.7rem] transition-colors duration-300 motion-reduce:transition-none ${MONO} ${
+                    i === active ? "text-[#F2C66D]" : "text-[#B9AE9C]/60"
+                  }`}
+                >
+                  {pad(i + 1)}
+                  <span className="hidden md:inline"> · {s.title}</span>
+                </span>
+              </div>
+            ))}
+            {/* moving dot */}
+            <motion.span
+              style={{ left: dotLeft }}
+              className="absolute top-0 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#F2C66D] shadow-[0_0_18px_4px_rgba(242,198,109,.55)]"
             />
-          ))}
-          <span className={`ml-3 text-[0.6rem] text-[#B9AE9C] ${MONO}`}>
-            {pad(active + 1)} / {pad(FLOW.length)}
-          </span>
-        </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

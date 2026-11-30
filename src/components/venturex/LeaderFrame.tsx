@@ -90,9 +90,9 @@ export default function LeaderFrame({ ready }: { ready: boolean }) {
             </motion.div>
           </AnimatePresence>
 
-          {/* bottom fade + name */}
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0B0905] via-[#0B0905]/70 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-5">
+          {/* bottom fade + name + quote (quote sits inside the frame so the hero fits one screen) */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#0B0905] via-[#0B0905]/80 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 p-5" aria-live={playing ? "off" : "polite"}>
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
                 key={leader.name}
@@ -103,6 +103,9 @@ export default function LeaderFrame({ ready }: { ready: boolean }) {
               >
                 <p className={`${DISPLAY} text-3xl leading-none text-[#F4EBDD]`}>{leader.name}</p>
                 <p className={`mt-2 text-[0.62rem] uppercase tracking-[0.18em] text-[#D9A43B] ${MONO}`}>{leader.role}</p>
+                <blockquote className="mt-3 border-l-2 border-[#D9A43B] pl-3 text-[0.8rem] leading-relaxed text-[#E8DFD0]">
+                  “{leader.quote}”
+                </blockquote>
               </motion.div>
             </AnimatePresence>
           </div>
@@ -119,22 +122,6 @@ export default function LeaderFrame({ ready }: { ready: boolean }) {
             />
           )}
         </div>
-      </div>
-
-      {/* quote */}
-      <div className="mt-4 min-h-[4.5rem] px-2" aria-live={playing ? "off" : "polite"}>
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.blockquote
-            key={leader.name}
-            initial={reduced ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduced ? 0 : 0.5, delay: reduced ? 0 : 0.2 }}
-            className="border-l-2 border-[#D9A43B] pl-4 text-sm leading-relaxed text-[#B9AE9C]"
-          >
-            “{leader.quote}”
-          </motion.blockquote>
-        </AnimatePresence>
       </div>
 
       {/* controls */}
