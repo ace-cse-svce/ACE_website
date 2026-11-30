@@ -112,11 +112,11 @@ export default function Hero({ ready }: { ready: boolean }) {
           {/* ---------- LEFT: giant type (centred on phones, left-aligned on desktop) ---------- */}
           <div className="text-center lg:text-left">
             <h1 className={`${DISPLAY} leading-[0.95]`}>
-              <SplitWordmark ready={ready} className="text-[clamp(2.6rem,12.5vw,7rem)] lg:text-[clamp(3.5rem,min(8vw,17svh),9.5rem)]" />
-              <MaskLine i={1} ready={ready} className="text-[clamp(1.3rem,5.6vw,2.6rem)] text-[#FFFFFF]/90 lg:text-[clamp(1.4rem,min(3.4vw,5.5svh),3.4rem)]">
+              <SplitWordmark ready={ready} className="text-[clamp(2.8rem,15vw,7rem)] lg:text-[clamp(3.5rem,min(8vw,17svh),9.5rem)]" />
+              <MaskLine i={1} ready={ready} className="text-[clamp(1.4rem,6.6vw,2.6rem)] text-[#FFFFFF]/90 lg:text-[clamp(1.4rem,min(3.4vw,5.5svh),3.4rem)]">
                 Think. Strategize.
               </MaskLine>
-              <MaskLine i={2} ready={ready} className={`text-[clamp(1.3rem,5.6vw,2.6rem)] lg:text-[clamp(1.4rem,min(3.4vw,5.5svh),3.4rem)] ${GOLD}`}>
+              <MaskLine i={2} ready={ready} className={`text-[clamp(1.4rem,6.6vw,2.6rem)] lg:text-[clamp(1.4rem,min(3.4vw,5.5svh),3.4rem)] ${GOLD}`}>
                 Innovate. Pitch.
               </MaskLine>
             </h1>
