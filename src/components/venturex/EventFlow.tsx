@@ -105,8 +105,11 @@ export default function EventFlow() {
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
                 key={active}
-                className={`${DISPLAY} absolute inset-0 bg-gradient-to-b from-[#FFC72C] to-[#8A6418] bg-clip-text leading-none text-transparent will-change-transform`}
-                style={{ fontSize: NUM_FS }}
+                className={`${DISPLAY} absolute inset-x-0 bg-gradient-to-b from-[#FFC72C] to-[#8A6418] bg-clip-text px-[0.12em] text-transparent will-change-transform`}
+                // The gradient is only painted inside this box (bg-clip: text). A 1em-tall box clipped the bottom of the
+                // digits on some devices/fonts, so the box is taller (line-height 1.4) and shifted up by the extra
+                // 0.2em: the digits sit exactly where they did, with room to spare above and below.
+                style={{ fontSize: NUM_FS, lineHeight: 1.4, top: "-0.2em" }}
                 // transform + opacity only (GPU); a blur filter on this huge gradient text made it stutter
                 initial={{ y: "35%", opacity: 0 }}
                 animate={{ y: "0%", opacity: 1 }}
