@@ -52,7 +52,10 @@ function Countdown() {
 
 /** FIG. 01 poster: black & white by default, colour wipes up on hover / tap. */
 function PosterFigure({ ready }: { ready: boolean }) {
-  const [colour, setColour] = useState(false);
+  // hover previews colour on mouse devices; click / tap / Enter pins it
+  const [hovered, setHovered] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const colour = hovered || pinned;
 
   return (
     <motion.figure
@@ -60,14 +63,14 @@ function PosterFigure({ ready }: { ready: boolean }) {
       animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
       transition={{ delay: 0.35, duration: 0.9, ease: EASE }}
       className="mx-auto w-full max-w-md self-center"
-      onHoverStart={() => setColour(true)}
-      onHoverEnd={() => setColour(false)}
+      onHoverStart={() => setHovered(true)}
+      onHoverEnd={() => setHovered(false)}
     >
       <button
         type="button"
-        onClick={() => setColour((c) => !c)}
-        aria-pressed={colour}
-        aria-label={colour ? "Show poster in black and white" : "Show poster in colour"}
+        onClick={() => setPinned((p) => !p)}
+        aria-pressed={pinned}
+        aria-label={pinned ? "Unpin colour poster" : "Pin poster in colour"}
         className="relative block w-full cursor-pointer p-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D9A43B]"
       >
         <Brackets size={18} />
@@ -95,7 +98,7 @@ function PosterFigure({ ready }: { ready: boolean }) {
 
       <figcaption className={`mt-3 flex justify-between text-[0.62rem] text-[#B9AE9C] ${MONO}`}>
         <span>Fig. 01 — {colour ? "Colour" : "B&W"}</span>
-        <span className="text-[#D9A43B]">Hover / tap</span>
+        <span className="text-[#D9A43B]">{pinned ? "Pinned · tap to unpin" : "Hover · tap to pin"}</span>
       </figcaption>
 
       <div className="mt-6">

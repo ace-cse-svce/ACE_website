@@ -6,6 +6,8 @@ import { EVENT } from "@/components/venturex/data";
 import { MONO, speckles } from "@/components/venturex/styles";
 import Preloader from "@/components/venturex/Preloader";
 import Hero from "@/components/venturex/Hero";
+import Challenge from "@/components/venturex/Challenge";
+import EventFlow from "@/components/venturex/EventFlow";
 
 export default function VentureX() {
   const [ready, setReady] = useState(false);
@@ -35,11 +37,10 @@ export default function VentureX() {
 
         <div className="relative">
           <Hero ready={ready} />
+          <Challenge />
+          <EventFlow />
 
-          {/* TEMP anchors so the hero buttons work: replaced in Phases 4 and 7 */}
-          <section id="challenge" className="scroll-mt-20 py-32 text-center">
-            <p className={`text-xs text-[#B9AE9C] ${MONO}`}>#challenge · Phase 4</p>
-          </section>
+          {/* TEMP anchor so "Register your team" works: replaced in Phase 7 */}
           <section id="register" className="scroll-mt-20 border-t border-[#D9A43B]/15 py-32 text-center">
             <p className={`text-xs text-[#B9AE9C] ${MONO}`}>#register · Phase 7</p>
           </section>

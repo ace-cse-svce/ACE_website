@@ -38,7 +38,8 @@ export const Brackets = ({ size = 14, className = "" }: { size?: number; classNa
   const s = { width: size, height: size };
   const c = "pointer-events-none absolute border-[#D9A43B]";
   return (
-    <span aria-hidden className={className}>
+    // absolute wrapper: never becomes a flex/grid item that shifts the parent's real children
+    <span aria-hidden className={`pointer-events-none absolute inset-0 ${className}`}>
       <span style={s} className={`${c} -left-px -top-px border-l-2 border-t-2`} />
       <span style={s} className={`${c} -right-px -top-px border-r-2 border-t-2`} />
       <span style={s} className={`${c} -bottom-px -left-px border-b-2 border-l-2`} />
