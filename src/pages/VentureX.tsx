@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { MotionConfig } from "framer-motion";
 import poster from "@/assets/venturex/venturex-poster.jpg";
 import { EVENT } from "@/components/venturex/data";
-import { MONO, speckles } from "@/components/venturex/styles";
+import { speckles } from "@/components/venturex/styles";
 import Preloader from "@/components/venturex/Preloader";
 import Hero from "@/components/venturex/Hero";
 import Challenge from "@/components/venturex/Challenge";
@@ -11,6 +11,7 @@ import EventFlow from "@/components/venturex/EventFlow";
 import PitchList from "@/components/venturex/PitchList";
 import RulesJudging from "@/components/venturex/RulesJudging";
 import Leaders from "@/components/venturex/Leaders";
+import RegisterSection from "@/components/venturex/RegisterSection";
 
 export default function VentureX() {
   const [ready, setReady] = useState(false);
@@ -45,11 +46,7 @@ export default function VentureX() {
           <PitchList />
           <RulesJudging />
           <Leaders />
-
-          {/* TEMP anchor so "Register your team" works: replaced in Phase 7 */}
-          <section id="register" className="scroll-mt-20 border-t border-[#D9A43B]/15 py-32 text-center">
-            <p className={`text-xs text-[#B9AE9C] ${MONO}`}>#register · Phase 7</p>
-          </section>
+          <RegisterSection />
         </div>
       </div>
     </MotionConfig>
