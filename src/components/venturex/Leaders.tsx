@@ -19,7 +19,7 @@ function initialsOf(name: string) {
   return (first + last).toUpperCase();
 }
 
-/** Square portrait: initials by default; photo (B&W → colour on card hover) when a URL is set and loads. */
+/** Square portrait: initials by default; colour photo when a URL is set and loads. */
 function Portrait({ leader }: { leader: Leader }) {
   const [failed, setFailed] = useState(false);
   const showPhoto = !!leader.photo && !failed;
@@ -38,7 +38,7 @@ function Portrait({ leader }: { leader: Leader }) {
           loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
-          className="absolute inset-0 h-full w-full object-cover grayscale transition duration-500 group-hover:grayscale-0 motion-reduce:transition-none"
+          className="absolute inset-0 h-full w-full object-cover"
         />
       )}
     </div>

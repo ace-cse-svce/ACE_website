@@ -21,7 +21,7 @@ const initialsOf = (name: string) =>
 /**
  * Hero frame: ONE leader at a time – big portrait, small quote underneath.
  * Auto-advances; pauses on hover / focus and when motion is reduced or paused.
- * Photo shows B&W; initials are used until a photo URL is set in data.ts.
+ * Colour photo; initials are used until a photo URL is set in data.ts.
  */
 export default function LeaderFrame({ ready }: { ready: boolean }) {
   const reduced = useReducedMotionConfig();
@@ -73,7 +73,7 @@ export default function LeaderFrame({ ready }: { ready: boolean }) {
                   src={leader.photo}
                   alt={`Portrait of ${leader.name}`}
                   onError={() => setFailed((f) => ({ ...f, [leader.name]: true }))}
-                  className="h-full w-full object-cover object-top grayscale"
+                  className="h-full w-full object-cover object-top"
                 />
               ) : (
                 <div
