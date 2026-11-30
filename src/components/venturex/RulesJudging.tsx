@@ -183,7 +183,7 @@ export default function RulesJudging() {
       id="rules"
       className="relative scroll-mt-20 border-y border-[#D9A43B]/15 bg-[#0A0A0A] py-24 md:py-32"
     >
-      <div className="mx-auto grid max-w-[100rem] gap-20 px-5 lg:px-10 lg:grid-cols-2 lg:gap-16">
+      <div className="mx-auto grid max-w-[84rem] gap-20 px-6 sm:px-10 lg:grid-cols-2 lg:gap-24 lg:px-16 xl:px-20">
         <Rules />
         <Judging />
       </div>
