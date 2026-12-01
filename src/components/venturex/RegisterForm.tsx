@@ -201,6 +201,15 @@ function SuccessCard({ done, onReset }: { done: Done; onReset: () => void }) {
         <span className="text-[#FFFFFF]">{EVENT.venue}</span>. Bring your laptop
         with offline presentation software and a charger.
       </p>
+      <p className="max-w-md text-[#A3A3A3]">
+        <span className="text-[#FFFFFF]">Next step:</span> join the participants'
+        WhatsApp group for updates and announcements.
+      </p>
+      <SwapButton
+        href="https://chat.whatsapp.com/FpkO5WcgMxqLk5X4LlgY6l"
+        label="Join WhatsApp group"
+        hoverLabel="Get updates"
+      />
       <button
         type="button"
         onClick={onReset}

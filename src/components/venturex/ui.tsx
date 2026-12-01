@@ -260,8 +260,13 @@ export const SwapButton = (props: SwapProps) => {
   );
 
   if (props.href !== undefined) {
+    const external = props.href.startsWith("http");
     return (
-      <a href={props.href} className={cls}>
+      <a
+        href={props.href}
+        className={cls}
+        {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+      >
         {inner}
       </a>
     );
